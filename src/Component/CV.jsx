@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef,  } from "react";
 import {
   ThemeProvider,
   createTheme,
@@ -30,7 +30,6 @@ import {
   Image,
   Link as PDFLink,
 } from "@react-pdf/renderer";
-
 // Demo data for the CV
 const cvData = {
   personalInfo: {
