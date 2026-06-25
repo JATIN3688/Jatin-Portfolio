@@ -1,4 +1,4 @@
-import React, { useState, useRef,  } from "react";
+import React, { useState, useRef } from "react";
 import {
   ThemeProvider,
   createTheme,
@@ -30,6 +30,7 @@ import {
   Image,
   Link as PDFLink,
 } from "@react-pdf/renderer";
+
 // Demo data for the CV
 const cvData = {
   personalInfo: {
@@ -40,7 +41,7 @@ const cvData = {
     linkedin: "https://www.linkedin.com/in/jatin-developer/",
     profileImage: "/myimage.jpg",
     summary:
-      "Results-driven Frontend Developer with 1 year of experience developing modern, responsive web applications using React, JavaScript, and Material UI. Actively contributing to live projects, implementing reusable components, optimizing UI performance, and ensuring seamless user experiences. Committed to clean code principles, problem-solving, and continuous learning to build scalable and efficient applications.",
+      "Results-driven Frontend Developer with 1.5 years of experience developing modern, responsive web applications using React, JavaScript, and Material UI. Actively contributing to live projects, implementing reusable components, optimizing UI performance, and ensuring seamless user experiences. Committed to clean code principles, problem-solving, and continuous learning to build scalable and efficient applications.",
   },
   skills: [
     "JavaScript (ES6+)",
@@ -63,6 +64,49 @@ Contributed to UI/UX improvements, ensuring modern and user-friendly designs,
 Managed code and collaborated via GitHub, following version control best practices,
 Performed basic testing and debugging to maintain application performance,
 Actively learning and applying new web technologies to improve project outcomes.`,
+    },
+  ],
+  // Projects Section
+  projects: [
+    {
+      title: "HR Portal Dashboard",
+      description:
+        "A comprehensive HR management dashboard built with React, JavaScript, and Material-UI. Features include employee management, attendance tracking, leave management, payroll processing, and role-based access control with 45+ custom components. Implemented responsive design, data visualization with charts, and real-time updates.",
+      technologies: [
+        "React.js",
+        "Material-UI",
+        "JavaScript",
+        "HTML5/CSS3",
+        "REST APIs",
+        "Chart.js",
+      ],
+      role: "Frontend Developer",
+      highlights: [
+        "Role-based access control implementation",
+        "45+ reusable UI components",
+        "Interactive dashboards with charts",
+        "Responsive design for all devices",
+      ],
+    },
+    {
+      title: "Portfolio Website",
+      description:
+        "A modern, responsive portfolio website showcasing frontend development skills. Built with React, Material-UI, and JavaScript featuring smooth animations, interactive UI components, and optimized performance. Includes project showcase, skills section, and contact form with validation.",
+      technologies: [
+        "React.js",
+        "Material-UI",
+        "JavaScript",
+        "CSS3",
+        "HTML5",
+        "Framer Motion",
+      ],
+      role: "Frontend Developer",
+      highlights: [
+        "Smooth animations and transitions",
+        "Responsive across all devices",
+        "Optimized performance and loading",
+        "Interactive project gallery",
+      ],
     },
   ],
   education: [
@@ -108,7 +152,6 @@ const getDesignTokens = (mode) => ({
     mode,
     ...(mode === "light"
       ? {
-          // Light theme
           primary: { main: "#2563eb" },
           secondary: { main: "#0d9488" },
           background: {
@@ -121,7 +164,6 @@ const getDesignTokens = (mode) => ({
           },
         }
       : {
-          // Dark theme
           primary: { main: "#60a5fa" },
           secondary: { main: "#7dd3fc" },
           background: {
@@ -228,7 +270,7 @@ const getDesignTokens = (mode) => ({
   },
 });
 
-// PDF Styles - Mobile optimized
+// PDF Styles
 const pdfStyles = StyleSheet.create({
   page: {
     flexDirection: "column",
@@ -272,48 +314,48 @@ const pdfStyles = StyleSheet.create({
     gap: 3,
   },
   section: {
-    marginBottom: 20,
+    marginBottom: 15,
   },
   sectionTitle: {
     fontSize: 12,
     fontWeight: "bold",
-    marginBottom: 8,
+    marginBottom: 6,
     color: "#2563eb",
     borderBottom: "1px solid #2563eb",
     paddingBottom: 2,
   },
   educationItem: {
-    marginBottom: 16,
+    marginBottom: 12,
   },
   degree: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "bold",
-    marginBottom: 4,
+    marginBottom: 3,
   },
   institution: {
-    fontSize: 12,
-    marginBottom: 4,
+    fontSize: 10,
+    marginBottom: 3,
   },
   duration: {
     fontSize: 8,
     color: "#374151",
   },
   certificationItem: {
-    marginBottom: 14,
+    marginBottom: 12,
   },
   certificationName: {
     fontSize: 10,
     fontWeight: "bold",
-    marginBottom: 8,
+    marginBottom: 6,
   },
   certificationIssuer: {
-    fontSize: 12,
-    marginBottom: 4,
+    fontSize: 10,
+    marginBottom: 3,
   },
   languageItem: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 6,
+    marginBottom: 4,
   },
   language: {
     fontSize: 10,
@@ -324,41 +366,40 @@ const pdfStyles = StyleSheet.create({
     color: "#374151",
   },
   summary: {
-    fontSize: 12,
+    fontSize: 10,
     lineHeight: 1.3,
     textAlign: "justify",
-    marginBottom: 18,
+    marginBottom: 12,
   },
   experienceItem: {
-    marginBottom: 12,
+    marginBottom: 10,
   },
   companyRow: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 3,
+    marginBottom: 2,
   },
   company: {
-    fontSize: 12,
+    fontSize: 11,
     fontWeight: "bold",
-    marginBottom: 8,
   },
   durationText: {
-    fontSize: 9,
+    fontSize: 8,
     color: "#374151",
   },
   role: {
-    fontSize: 12,
+    fontSize: 10,
     fontStyle: "italic",
-    marginBottom: 8,
+    marginBottom: 4,
   },
   workDescription: {
-    fontSize: 12,
+    fontSize: 10,
     lineHeight: 1.2,
     textAlign: "justify",
   },
   skillChip: {
-    fontSize: 10,
-    margin: 1.5,
+    fontSize: 8,
+    margin: 1,
     padding: "2 4",
     border: "1px solid #ccc",
     borderRadius: 2,
@@ -369,7 +410,7 @@ const pdfStyles = StyleSheet.create({
     gap: 2,
   },
   interestChip: {
-    fontSize: 10,
+    fontSize: 8,
     padding: "2 4",
     border: "1px solid #ccc",
     borderRadius: 2,
@@ -378,22 +419,61 @@ const pdfStyles = StyleSheet.create({
     flexDirection: "row",
   },
   leftColumn: {
-    width: "38%",
+    width: "35%",
     paddingRight: 10,
   },
   rightColumn: {
-    width: "62%",
+    width: "65%",
     paddingLeft: 10,
   },
   divider: {
     borderBottom: "1px solid #eee",
-    marginVertical: 6,
+    marginVertical: 4,
   },
   link: {
     color: "#2563eb",
     textDecoration: "none",
-    fontSize: 10,
+    fontSize: 9,
     marginTop: 1,
+  },
+  projectItem: {
+    marginBottom: 10,
+  },
+  projectTitle: {
+    fontSize: 11,
+    fontWeight: "bold",
+    marginBottom: 2,
+  },
+  projectRole: {
+    fontSize: 9,
+    fontStyle: "italic",
+    marginBottom: 3,
+    color: "#2563eb",
+  },
+  projectDescription: {
+    fontSize: 9,
+    lineHeight: 1.2,
+    textAlign: "justify",
+    marginBottom: 3,
+  },
+  projectTech: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 2,
+    marginBottom: 3,
+  },
+  projectTechChip: {
+    fontSize: 7,
+    padding: "1 4",
+    border: "1px solid #ddd",
+    borderRadius: 2,
+    backgroundColor: "#f5f5f5",
+  },
+  projectHighlight: {
+    fontSize: 8,
+    lineHeight: 1.1,
+    marginBottom: 1,
+    paddingLeft: 6,
   },
 });
 
@@ -411,6 +491,7 @@ const toDataURL = (url) =>
         }),
     );
 
+// PDF Document Component
 // PDF Document Component
 const CVPDFDocument = ({ imageData }) => (
   <Document>
@@ -518,6 +599,46 @@ const CVPDFDocument = ({ imageData }) => (
             </View>
           </View>
 
+          {/* Projects Section - PDF with TWO COLUMN GRID */}
+          <View style={pdfStyles.section}>
+            <Text style={pdfStyles.sectionTitle}>Projects</Text>
+            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+              {cvData.projects.map((project, index) => (
+                <View
+                  key={index}
+                  style={{
+                    width: "50%",
+                    paddingRight: index % 2 === 0 ? 4 : 0,
+                    paddingLeft: index % 2 === 1 ? 4 : 0,
+                    marginBottom: 8,
+                  }}
+                >
+                  <View style={pdfStyles.projectItem}>
+                    <Text style={pdfStyles.projectTitle}>{project.title}</Text>
+                    <Text style={pdfStyles.projectRole}>
+                      {project.role} • {project.codeLines} lines
+                    </Text>
+                    <Text style={pdfStyles.projectDescription}>
+                      {project.description}
+                    </Text>
+                    <View style={pdfStyles.projectTech}>
+                      {project.technologies.map((tech, idx) => (
+                        <Text key={idx} style={pdfStyles.projectTechChip}>
+                          {tech}
+                        </Text>
+                      ))}
+                    </View>
+                    {project.highlights.map((highlight, idx) => (
+                      <Text key={idx} style={pdfStyles.projectHighlight}>
+                        • {highlight}
+                      </Text>
+                    ))}
+                  </View>
+                </View>
+              ))}
+            </View>
+          </View>
+
           {/* Interests Section */}
           <View style={pdfStyles.section}>
             <Text style={pdfStyles.sectionTitle}>Interests</Text>
@@ -536,7 +657,7 @@ const CVPDFDocument = ({ imageData }) => (
 );
 
 const CVApp = () => {
-  const [mode, setMode] = useState("light"); // Default to light mode
+  const [mode, setMode] = useState("light");
   const cvRef = useRef();
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("sm"));
@@ -550,10 +671,8 @@ const CVApp = () => {
     setMode((prevMode) => (prevMode === "light" ? "dark" : "light"));
   };
 
-  // Handle download as PDF using @react-pdf/renderer
   const handleDownloadPDF = async () => {
     try {
-      // Convert image to base64 for PDF
       const dataUrl = await toDataURL(cvData.personalInfo.profileImage);
       const blob = await pdf(<CVPDFDocument imageData={dataUrl} />).toBlob();
       const url = URL.createObjectURL(blob);
@@ -564,7 +683,6 @@ const CVApp = () => {
       URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Error generating PDF:", error);
-      // Fallback without image if there's an error
       const blob = await pdf(<CVPDFDocument />).toBlob();
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -585,7 +703,7 @@ const CVApp = () => {
           px: isMobile ? 1.5 : 2,
         }}
       >
-        {/* Action buttons - placed side by side */}
+        {/* Action buttons */}
         <Box
           sx={{
             display: "flex",
@@ -593,7 +711,7 @@ const CVApp = () => {
             alignItems: "center",
             gap: 1,
             mb: isMobile ? 2 : 3,
-            mr:4
+            mr: 4,
           }}
         >
           <IconButton
@@ -641,8 +759,8 @@ const CVApp = () => {
               borderRadius: isMobile ? 2 : 3,
             }}
           >
-            {/* Header Section */}
             <Grid container spacing={isMobile ? 2 : 4}>
+              {/* Header Section - Full Width */}
               <Grid item xs={12}>
                 <Box
                   sx={{
@@ -742,46 +860,41 @@ const CVApp = () => {
                         </Typography>
                         {cvData.experience.map((exp, index) => (
                           <Box key={index} sx={{ mb: 3 }}>
-                            <>
-                              <Box
-                                sx={{
-                                  display: "flex",
-                                  justifyContent: "space-between",
-                                  alignItems: "flex-start",
-                                  flexDirection: isMobile ? "column" : "row",
-                                }}
-                              >
-                                <Typography
-                                  variant="subtitle1"
-                                  fontWeight="bold"
-                                >
-                                  {exp.company}
-                                </Typography>
-                                <Typography
-                                  variant="body2"
-                                  color="text.secondary"
-                                  sx={{ mt: isMobile ? 0.5 : 0 }}
-                                >
-                                  {exp.duration}
-                                </Typography>
-                              </Box>
-                              <Typography
-                                variant="body2"
-                                gutterBottom
-                                sx={{ fontStyle: "italic" }}
-                              >
-                                {exp.role}
+                            <Box
+                              sx={{
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "flex-start",
+                                flexDirection: "column",
+                              }}
+                            >
+                              <Typography variant="subtitle1" fontWeight="bold">
+                                {exp.company}
                               </Typography>
                               <Typography
                                 variant="body2"
-                                sx={{ whiteSpace: "pre-line", lineHeight: 1.6 }}
+                                color="text.secondary"
+                                sx={{ mt: 0.5 }}
                               >
-                                {exp.work}
+                                {exp.duration}
                               </Typography>
-                              {index < cvData.experience.length - 1 && (
-                                <Divider sx={{ mt: 2 }} />
-                              )}
-                            </>
+                            </Box>
+                            <Typography
+                              variant="body2"
+                              gutterBottom
+                              sx={{ fontStyle: "italic" }}
+                            >
+                              {exp.role}
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              sx={{ whiteSpace: "pre-line", lineHeight: 1.6 }}
+                            >
+                              {exp.work}
+                            </Typography>
+                            {index < cvData.experience.length - 1 && (
+                              <Divider sx={{ mt: 2 }} />
+                            )}
                           </Box>
                         ))}
                       </CardContent>
@@ -946,13 +1059,82 @@ const CVApp = () => {
                         </Box>
                       </CardContent>
                     </Card>
+
+                    {/* Projects Section - Bottom for Mobile */}
+                    <Card>
+                      <CardContent>
+                        <Typography
+                          variant="h5"
+                          component="h3"
+                          gutterBottom
+                          color="primary"
+                        >
+                          Projects
+                        </Typography>
+                        {cvData.projects.map((project, index) => (
+                          <Box key={index} sx={{ mb: 3 }}>
+                            <Typography variant="subtitle1" fontWeight="bold">
+                              {project.title}
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              color="primary"
+                              sx={{ fontStyle: "italic", mb: 0.5 }}
+                            >
+                              {project.role} • {project.codeLines} lines
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              sx={{ lineHeight: 1.6, mb: 1 }}
+                            >
+                              {project.description}
+                            </Typography>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexWrap: "wrap",
+                                gap: 0.5,
+                                mb: 1,
+                              }}
+                            >
+                              {project.technologies.map((tech, idx) => (
+                                <Chip
+                                  key={idx}
+                                  label={tech}
+                                  size="small"
+                                  variant="outlined"
+                                  sx={{
+                                    fontSize: "0.65rem",
+                                    borderColor: "secondary.main",
+                                  }}
+                                />
+                              ))}
+                            </Box>
+                            <Box component="ul" sx={{ m: 0, pl: 2 }}>
+                              {project.highlights.map((highlight, idx) => (
+                                <Typography
+                                  component="li"
+                                  variant="body2"
+                                  key={idx}
+                                  sx={{ fontSize: "0.8rem" }}
+                                >
+                                  {highlight}
+                                </Typography>
+                              ))}
+                            </Box>
+                            {index < cvData.projects.length - 1 && (
+                              <Divider sx={{ mt: 2 }} />
+                            )}
+                          </Box>
+                        ))}
+                      </CardContent>
+                    </Card>
                   </Box>
                 </Grid>
               ) : (
-                /* Desktop layout (unchanged) */
+                /* Desktop layout - Two Columns */
                 <>
                   <Grid item xs={12} md={4}>
-                    {/* Left Column */}
                     <Box
                       sx={{ display: "flex", flexDirection: "column", gap: 3 }}
                     >
@@ -1059,11 +1241,42 @@ const CVApp = () => {
                           ))}
                         </CardContent>
                       </Card>
+
+                      {/* Interests Section - Left Column */}
+                      <Card>
+                        <CardContent>
+                          <Typography
+                            variant="h5"
+                            component="h3"
+                            gutterBottom
+                            color="primary"
+                          >
+                            Interests
+                          </Typography>
+                          <Box
+                            sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}
+                          >
+                            {cvData.interests.map((interest, index) => (
+                              <Chip
+                                key={index}
+                                label={interest}
+                                size="small"
+                                variant="outlined"
+                                sx={{
+                                  mb: 1,
+                                  mr: 1,
+                                  borderColor: "secondary.main",
+                                  color: "text.primary",
+                                }}
+                              />
+                            ))}
+                          </Box>
+                        </CardContent>
+                      </Card>
                     </Box>
                   </Grid>
 
                   <Grid item xs={12} md={8}>
-                    {/* Right Column */}
                     <Box
                       sx={{ display: "flex", flexDirection: "column", gap: 3 }}
                     >
@@ -1100,47 +1313,42 @@ const CVApp = () => {
                           </Typography>
                           {cvData.experience.map((exp, index) => (
                             <Box key={index} sx={{ mb: 3 }}>
-                              <>
-                                <Box
-                                  sx={{
-                                    display: "flex",
-                                    justifyContent: "space-between",
-                                    alignItems: "flex-start",
-                                  }}
-                                >
-                                  <Typography
-                                    variant="subtitle1"
-                                    fontWeight="bold"
-                                  >
-                                    {exp.company}
-                                  </Typography>
-                                  <Typography
-                                    variant="body2"
-                                    color="text.secondary"
-                                  >
-                                    {exp.duration}
-                                  </Typography>
-                                </Box>
+                              <Box
+                                sx={{
+                                  display: "flex",
+                                  justifyContent: "space-between",
+                                  alignItems: "flex-start",
+                                }}
+                              >
                                 <Typography
-                                  variant="body2"
-                                  gutterBottom
-                                  sx={{ fontStyle: "italic" }}
+                                  variant="subtitle1"
+                                  fontWeight="bold"
                                 >
-                                  {exp.role}
+                                  {exp.company}
                                 </Typography>
                                 <Typography
                                   variant="body2"
-                                  sx={{
-                                    whiteSpace: "pre-line",
-                                    lineHeight: 1.6,
-                                  }}
+                                  color="text.secondary"
                                 >
-                                  {exp.work}
+                                  {exp.duration}
                                 </Typography>
-                                {index < cvData.experience.length - 1 && (
-                                  <Divider sx={{ mt: 2 }} />
-                                )}
-                              </>
+                              </Box>
+                              <Typography
+                                variant="body2"
+                                gutterBottom
+                                sx={{ fontStyle: "italic" }}
+                              >
+                                {exp.role}
+                              </Typography>
+                              <Typography
+                                variant="body2"
+                                sx={{ whiteSpace: "pre-line", lineHeight: 1.6 }}
+                              >
+                                {exp.work}
+                              </Typography>
+                              {index < cvData.experience.length - 1 && (
+                                <Divider sx={{ mt: 2 }} />
+                              )}
                             </Box>
                           ))}
                         </CardContent>
@@ -1177,7 +1385,7 @@ const CVApp = () => {
                         </CardContent>
                       </Card>
 
-                      {/* Interests Section */}
+                      {/* Projects Section - Bottom for Desktop (Full Width inside Right Column) */}
                       <Card>
                         <CardContent>
                           <Typography
@@ -1186,26 +1394,69 @@ const CVApp = () => {
                             gutterBottom
                             color="primary"
                           >
-                            Interests
+                            Projects
                           </Typography>
-                          <Box
-                            sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}
-                          >
-                            {cvData.interests.map((interest, index) => (
-                              <Chip
-                                key={index}
-                                label={interest}
-                                size="small"
-                                variant="outlined"
-                                sx={{
-                                  mb: 1,
-                                  mr: 1,
-                                  borderColor: "secondary.main",
-                                  color: "text.primary",
-                                }}
-                              />
+                          <Grid container spacing={2}>
+                            {cvData.projects.map((project, index) => (
+                              <Grid item xs={12} md={6} key={index}>
+                                <Box sx={{ height: "100%" }}>
+                                  <Typography
+                                    variant="subtitle1"
+                                    fontWeight="bold"
+                                  >
+                                    {project.title}
+                                  </Typography>
+                                  <Typography
+                                    variant="body2"
+                                    color="primary"
+                                    sx={{ fontStyle: "italic", mb: 0.5 }}
+                                  >
+                                    {project.role} • {project.codeLines} lines
+                                  </Typography>
+                                  <Typography
+                                    variant="body2"
+                                    sx={{ lineHeight: 1.6, mb: 1 }}
+                                  >
+                                    {project.description}
+                                  </Typography>
+                                  <Box
+                                    sx={{
+                                      display: "flex",
+                                      flexWrap: "wrap",
+                                      gap: 0.5,
+                                      mb: 1,
+                                    }}
+                                  >
+                                    {project.technologies.map((tech, idx) => (
+                                      <Chip
+                                        key={idx}
+                                        label={tech}
+                                        size="small"
+                                        variant="outlined"
+                                        sx={{
+                                          borderColor: "secondary.main",
+                                          color: "text.primary",
+                                        }}
+                                      />
+                                    ))}
+                                  </Box>
+                                  <Box component="ul" sx={{ m: 0, pl: 2 }}>
+                                    {project.highlights.map(
+                                      (highlight, idx) => (
+                                        <Typography
+                                          component="li"
+                                          variant="body2"
+                                          key={idx}
+                                        >
+                                          {highlight}
+                                        </Typography>
+                                      ),
+                                    )}
+                                  </Box>
+                                </Box>
+                              </Grid>
                             ))}
-                          </Box>
+                          </Grid>
                         </CardContent>
                       </Card>
                     </Box>
