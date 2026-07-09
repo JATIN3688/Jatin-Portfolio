@@ -18,8 +18,17 @@ import {
   Avatar,
   Link,
   useTheme,
+  List,
+  ListItem,
+  ListItemText,
+  ListItemIcon,
 } from "@mui/material";
-import { Download, Brightness4, Brightness7 } from "@mui/icons-material";
+import {
+  Download,
+  Brightness4,
+  Brightness7,
+  FiberManualRecord,
+} from "@mui/icons-material";
 import {
   Document,
   Page,
@@ -39,75 +48,95 @@ const cvData = {
     email: "jatin200336@gmail.com",
     phone: "+91 8860133659",
     linkedin: "https://www.linkedin.com/in/jatin-developer/",
-    profileImage: "/myimage.jpg",
+    profileImage: "/myImage2.png",
     summary:
-      "Results-driven Frontend Developer with 1.5 years of experience developing modern, responsive web applications using React, JavaScript, and Material UI. Actively contributing to live projects, implementing reusable components, optimizing UI performance, and ensuring seamless user experiences. Committed to clean code principles, problem-solving, and continuous learning to build scalable and efficient applications.",
+      "Frontend Developer with 1.8+ years of experience building scalable, responsive, and production-ready web applications using React.js, JavaScript (ES6+), Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, HR management systems, reusable component libraries, authentication flows, role-based access control, API integration, performance optimization, and responsive UI development. Currently working on live commercial products at SainiCollection, collaborating with backend developers and continuously improving application performance and user experience.",
   },
-  skills: [
-    "JavaScript (ES6+)",
-    "React.js",
-    "Material-UI",
-    "HTML5/CSS3",
-    "REST APIs",
-    "Git/GitHub",
-    "Responsive Design",
-    "Jest/Testing Library",
-    "Webpack",
-  ],
+  skills: {
+    frontend: [
+      "HTML5",
+      "CSS3",
+      "JavaScript (ES6+)",
+      "React.js",
+      "Material UI",
+      "Responsive Design",
+    ],
+    api: ["REST APIs", "Axios", "Fetch API"],
+    stateManagement: ["Context API", "Redux Toolkit"],
+    tools: ["Git", "GitHub", "VS Code", "Figma", "Chrome DevTools", "Postman"],
+    deployment: ["Vercel", "Netlify", "Cloudflare"],
+  },
   experience: [
     {
       company: "SainiCollection",
+      companyLink: "https://sainicollection.com",
       role: "Frontend Developer",
       duration: "Feb 2025 - Present",
-      work: `Designed and developed responsive websites using React JavaScript and Material UI,
-Contributed to UI/UX improvements, ensuring modern and user-friendly designs,
-Managed code and collaborated via GitHub, following version control best practices,
-Performed basic testing and debugging to maintain application performance,
-Actively learning and applying new web technologies to improve project outcomes.`,
+      work: [
+        "Developed production-level React applications from Figma/UI designs.",
+        "Built reusable React components using Material UI to reduce duplicate code.",
+        "Integrated REST APIs with frontend using Axios/Fetch.",
+        "Implemented Authentication (Login, Signup, Forgot Password, OTP Verification).",
+        "Developed Role Based Access Control (Admin, Employee, Manager).",
+        "Created dynamic forms with validation.",
+        "Optimized rendering performance using memoization and efficient state management.",
+        "Fixed cross-browser compatibility issues.",
+        "Improved website responsiveness across Desktop, Tablet and Mobile devices.",
+        "Collaborated with backend developers to integrate APIs.",
+        "Used Git & GitHub for version control and collaborative development.",
+        "Participated in bug fixing, feature enhancements and deployment support.",
+        "Currently contributing to ongoing feature development and UI improvements of live production projects.",
+      ],
     },
   ],
-  // Projects Section
   projects: [
     {
-      title: "HR Portal Dashboard",
+      title: "HR Management Portal",
       description:
-        "A comprehensive HR management dashboard built with React, JavaScript, and Material-UI. Features include employee management, attendance tracking, leave management, payroll processing, and role-based access control with 45+ custom components. Implemented responsive design, data visualization with charts, and real-time updates.",
+        "Designed and developed a comprehensive HR Management System for managing employees, departments, attendance, payroll, leave requests, and organizational workflows. The application supports role-based dashboards for Admin and Employees with secure authentication and real-time data updates.",
       technologies: [
         "React.js",
-        "Material-UI",
+        "Material UI",
         "JavaScript",
-        "HTML5/CSS3",
-        "REST APIs",
-        "Chart.js",
+        "REST API",
+        "Axios",
+        "Git",
+        "HTML",
+        "CSS",
       ],
       role: "Frontend Developer",
       highlights: [
-        "Role-based access control implementation",
-        "45+ reusable UI components",
-        "Interactive dashboards with charts",
-        "Responsive design for all devices",
+        "Developed the complete frontend using React.js and Material UI.",
+        "Converted Figma designs into responsive React components.",
+        "Created reusable UI components to maintain design consistency.",
+        "Integrated 40+ REST APIs.",
+        "Built Login, Signup and Authentication flow.",
+        "Implemented Role Based Access Control.",
+        "Developed Employee Dashboard.",
+        "Developed Admin Dashboard.",
+        "Employee CRUD Operations.",
+        "Attendance Management Module.",
+        "Leave Request Module.",
+        "Payroll Module.",
+        "Employee Profile Module.",
+        "Dashboard Charts.",
+        "Table Pagination.",
+        "Search and Filtering.",
+        "Form Validation.",
+        "Responsive Design.",
+        "Bug Fixing and Performance Optimization.",
+        "Currently enhancing new features and maintaining production deployment.",
       ],
     },
-    {
-      title: "Portfolio Website",
-      description:
-        "A modern, responsive portfolio website showcasing frontend development skills. Built with React, Material-UI, and JavaScript featuring smooth animations, interactive UI components, and optimized performance. Includes project showcase, skills section, and contact form with validation.",
-      technologies: [
-        "React.js",
-        "Material-UI",
-        "JavaScript",
-        "CSS3",
-        "HTML5",
-        "Framer Motion",
-      ],
-      role: "Frontend Developer",
-      highlights: [
-        "Smooth animations and transitions",
-        "Responsive across all devices",
-        "Optimized performance and loading",
-        "Interactive project gallery",
-      ],
-    },
+  ],
+  achievements: [
+    "Built 40+ reusable React components.",
+    "Developed production-ready enterprise dashboards.",
+    "Improved UI consistency using reusable component architecture.",
+    "Worked on multiple live commercial projects.",
+    "Optimized application responsiveness across all screen sizes.",
+    "Successfully integrated 40+ REST APIs in a single application.",
+    "Implemented secure authentication flow with OTP verification.",
   ],
   education: [
     {
@@ -279,7 +308,7 @@ const pdfStyles = StyleSheet.create({
     paddingTop: 50,
     justifyContent: "flex-between",
     fontFamily: "Helvetica",
-    fontSize: 10,
+    fontSize: 11,
   },
   header: {
     flexDirection: "row",
@@ -301,179 +330,224 @@ const pdfStyles = StyleSheet.create({
     fontWeight: "bold",
     marginBottom: 3,
     color: "#111827",
+    letterSpacing: 1,
   },
   jobTitle: {
     fontSize: 12,
     color: "#2563eb",
     marginBottom: 8,
+    letterSpacing: 1,
   },
   contactInfo: {
     flexDirection: "row",
     flexWrap: "wrap",
     fontSize: 10,
     gap: 3,
+    letterSpacing: 1,
   },
   section: {
-    marginBottom: 15,
+    marginBottom: 12,
   },
   sectionTitle: {
+    letterSpacing: 1,
     fontSize: 12,
     fontWeight: "bold",
-    marginBottom: 6,
+    marginBottom: 4,
     color: "#2563eb",
     borderBottom: "1px solid #2563eb",
     paddingBottom: 2,
   },
   educationItem: {
+    letterSpacing: 1,
     marginBottom: 12,
   },
   degree: {
-    fontSize: 11,
+    letterSpacing: 1,
+    fontSize: 12,
     fontWeight: "bold",
-    marginBottom: 3,
+    marginBottom: 5,
   },
   institution: {
-    fontSize: 10,
-    marginBottom: 3,
+    letterSpacing: 1,
+    fontSize: 12,
+    lineHeight: 1.2,
+    marginBottom: 5,
   },
   duration: {
-    fontSize: 8,
+    letterSpacing: 1,
+    fontSize: 10,
     color: "#374151",
   },
   certificationItem: {
+    letterSpacing: 1,
     marginBottom: 12,
   },
   certificationName: {
-    fontSize: 10,
+    letterSpacing: 1,
+    fontSize: 12,
     fontWeight: "bold",
-    marginBottom: 6,
+    marginBottom: 4,
   },
   certificationIssuer: {
-    fontSize: 10,
-    marginBottom: 3,
+    letterSpacing: 1,
+    fontSize: 12,
+    marginBottom: 4,
   },
   languageItem: {
+    letterSpacing: 1,
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: 4,
   },
   language: {
-    fontSize: 10,
+    letterSpacing: 2,
+    fontSize: 9,
     fontWeight: "bold",
   },
   proficiency: {
+    letterSpacing: 2,
     fontSize: 8,
     color: "#374151",
   },
   summary: {
-    fontSize: 10,
+    fontSize: 12,
+    letterSpacing: 1,
     lineHeight: 1.3,
     textAlign: "justify",
-    marginBottom: 12,
+    marginBottom: 8,
   },
   experienceItem: {
-    marginBottom: 10,
+    letterSpacing: 1,
+    marginBottom: 12,
   },
   companyRow: {
+    letterSpacing: 1,
     flexDirection: "row",
     justifyContent: "space-between",
-    marginBottom: 2,
+    marginBottom: 4,
+    alignItems: "center",
   },
   company: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: "bold",
+    letterSpacing: 1,
   },
   durationText: {
     fontSize: 8,
     color: "#374151",
+    letterSpacing: 1,
   },
   role: {
-    fontSize: 10,
-    fontStyle: "italic",
-    marginBottom: 4,
+    fontSize: 12,
+    color: "#2563eb",
+    marginBottom: 3,
+    letterSpacing: 1,
   },
-  workDescription: {
-    fontSize: 10,
+  workBullet: {
+    fontSize: 12,
     lineHeight: 1.2,
     textAlign: "justify",
+    marginBottom: 3,
+    paddingLeft: 6,
   },
   skillChip: {
     fontSize: 8,
-    margin: 1,
+    fontWeight: "bold",
+    margin: 4,
     padding: "2 4",
     border: "1px solid #ccc",
     borderRadius: 2,
+    letterSpacing: 1,
   },
   interestsContainer: {
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 2,
+    gap: 4,
   },
   interestChip: {
-    fontSize: 8,
+    fontSize: 9,
+    fontWeight: "bold",
     padding: "2 4",
     border: "1px solid #ccc",
     borderRadius: 2,
-  },
-  twoColumn: {
-    flexDirection: "row",
-  },
-  leftColumn: {
-    width: "35%",
-    paddingRight: 10,
-  },
-  rightColumn: {
-    width: "65%",
-    paddingLeft: 10,
-  },
-  divider: {
-    borderBottom: "1px solid #eee",
-    marginVertical: 4,
+    letterSpacing: 1,
   },
   link: {
     color: "#2563eb",
     textDecoration: "none",
-    fontSize: 9,
+    fontSize: 8,
     marginTop: 1,
+    letterSpacing: 1,
   },
   projectItem: {
-    marginBottom: 10,
+    marginBottom: 8,
   },
   projectTitle: {
-    fontSize: 11,
+    letterSpacing: 1,
+    fontSize: 12,
     fontWeight: "bold",
-    marginBottom: 2,
+    marginBottom: 4,
   },
   projectRole: {
-    fontSize: 9,
+    letterSpacing: 1,
+    fontSize: 12,
     fontStyle: "italic",
-    marginBottom: 3,
+    marginBottom: 4,
     color: "#2563eb",
   },
   projectDescription: {
-    fontSize: 9,
+    letterSpacing: 1,
+    fontSize: 12,
     lineHeight: 1.2,
     textAlign: "justify",
-    marginBottom: 3,
+    marginBottom: 6,
   },
   projectTech: {
+    letterSpacing: 1,
     flexDirection: "row",
     flexWrap: "wrap",
-    gap: 2,
-    marginBottom: 3,
+    gap: 4,
+    marginBottom: 6,
   },
   projectTechChip: {
-    fontSize: 7,
-    padding: "1 4",
-    border: "1px solid #ddd",
+    fontSize: 8,
+    fontWeight: "bold",
+    padding: "2 4",
+    border: "1px solid #ccc",
     borderRadius: 2,
-    backgroundColor: "#f5f5f5",
+    letterSpacing: 1,
+    marginBottom: 6,
   },
   projectHighlight: {
-    fontSize: 8,
+    letterSpacing: 1,
+    fontSize: 12,
     lineHeight: 1.1,
-    marginBottom: 1,
+    marginBottom: 6,
     paddingLeft: 6,
+  },
+  achievementItem: {
+    letterSpacing: 1,
+    fontSize: 12,
+    lineHeight: 1.2,
+    marginBottom: 6,
+    paddingLeft: 6,
+  },
+  skillCategory: {
+    letterSpacing: 1,
+    fontSize: 10,
+    fontWeight: "bold",
+    marginTop: 3,
+    marginBottom: 5,
+  },
+  companyLogo: {
+    letterSpacing: 1,
+    width: 20,
+    height: 20,
+    marginRight: 6,
+  },
+  companyNameWithLogo: {
+    flexDirection: "row",
+    alignItems: "center",
   },
 });
 
@@ -489,11 +563,11 @@ const toDataURL = (url) =>
           reader.onerror = reject;
           reader.readAsDataURL(blob);
         }),
-    );
+    )
+    .catch(() => null);
 
 // PDF Document Component
-// PDF Document Component
-const CVPDFDocument = ({ imageData }) => (
+const CVPDFDocument = ({ imageData, companyLogoData }) => (
   <Document>
     <Page size="A4" style={pdfStyles.page}>
       {/* Header Section */}
@@ -514,142 +588,151 @@ const CVPDFDocument = ({ imageData }) => (
         </View>
       </View>
 
-      <View style={pdfStyles.twoColumn}>
-        {/* Left Column */}
-        <View style={pdfStyles.leftColumn}>
-          {/* Education Section */}
-          <View style={pdfStyles.section}>
-            <Text style={pdfStyles.sectionTitle}>Education</Text>
-            {cvData.education.map((edu, index) => (
-              <View key={index} style={pdfStyles.educationItem}>
-                <Text style={pdfStyles.degree}>{edu.degree}</Text>
-                <Text style={pdfStyles.institution}>{edu.institution}</Text>
-                <Text style={pdfStyles.duration}>{edu.duration}</Text>
-              </View>
-            ))}
-          </View>
+      {/* Professional Summary */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Professional Summary</Text>
+        <Text style={pdfStyles.summary}>{cvData.personalInfo.summary}</Text>
+      </View>
 
-          {/* Certifications Section */}
-          {cvData.certifications.length > 0 && (
-            <View style={pdfStyles.section}>
-              <Text style={pdfStyles.sectionTitle}>Certifications</Text>
-              {cvData.certifications.map((cert, index) => (
-                <View key={index} style={pdfStyles.certificationItem}>
-                  <Text style={pdfStyles.certificationName}>{cert.name}</Text>
-                  <Text style={pdfStyles.certificationIssuer}>
-                    {cert.issuer}, {cert.year}
+      {/* Professional Experience */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Professional Experience</Text>
+        {cvData.experience.map((exp, index) => (
+          <View key={index} style={pdfStyles.experienceItem}>
+            <View style={pdfStyles.companyRow}>
+              <View style={pdfStyles.companyNameWithLogo}>
+                <Text style={pdfStyles.company}>{exp.company}</Text>
+              </View>
+              <Text style={pdfStyles.durationText}>{exp.duration}</Text>
+            </View>
+            <Text style={pdfStyles.role}>{exp.role}</Text>
+            {exp.work.map((item, idx) => (
+              <Text key={idx} style={pdfStyles.workBullet}>
+                • {item}
+              </Text>
+            ))}
+            {index < cvData.experience.length - 1 && (
+              <View style={{ marginBottom: 4 }} />
+            )}
+          </View>
+        ))}
+      </View>
+
+      {/* Education */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Education</Text>
+        {cvData.education.map((edu, index) => (
+          <View key={index} style={pdfStyles.educationItem}>
+            <Text style={pdfStyles.degree}>{edu.degree}</Text>
+            <Text style={pdfStyles.institution}>{edu.institution}</Text>
+            <Text style={pdfStyles.duration}>{edu.duration}</Text>
+          </View>
+        ))}
+      </View>
+
+      {/* Technical Skills */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Technical Skills</Text>
+        <View>
+          {Object.entries(cvData.skills).map(([category, skills]) => (
+            <View key={category}>
+              <Text style={pdfStyles.skillCategory}>
+                {category.charAt(0).toUpperCase() + category.slice(1)}
+              </Text>
+              <View
+                style={{
+                  flexDirection: "row",
+                  flexWrap: "wrap",
+                  marginBottom: 3,
+                }}
+              >
+                {skills.map((skill, idx) => (
+                  <Text key={idx} style={pdfStyles.skillChip}>
+                    {skill}
                   </Text>
-                  {cert.link && (
-                    <PDFLink src={cert.link} style={pdfStyles.link}>
-                      View Certificate
-                    </PDFLink>
-                  )}
-                </View>
-              ))}
-            </View>
-          )}
-
-          {/* Languages Section */}
-          <View style={pdfStyles.section}>
-            <Text style={pdfStyles.sectionTitle}>Languages</Text>
-            {cvData.languages.map((lang, index) => (
-              <View key={index} style={pdfStyles.languageItem}>
-                <Text style={pdfStyles.language}>{lang.language}</Text>
-                <Text style={pdfStyles.proficiency}>({lang.proficiency})</Text>
+                ))}
               </View>
-            ))}
-          </View>
+            </View>
+          ))}
         </View>
+      </View>
 
-        {/* Right Column */}
-        <View style={pdfStyles.rightColumn}>
-          {/* Professional Summary */}
-          <View style={pdfStyles.section}>
-            <Text style={pdfStyles.sectionTitle}>Professional Summary</Text>
-            <Text style={pdfStyles.summary}>{cvData.personalInfo.summary}</Text>
-          </View>
-
-          {/* Experience Section */}
-          <View style={pdfStyles.section}>
-            <Text style={pdfStyles.sectionTitle}>Professional Experience</Text>
-            {cvData.experience.map((exp, index) => (
-              <View key={index} style={pdfStyles.experienceItem}>
-                <View style={pdfStyles.companyRow}>
-                  <Text style={pdfStyles.company}>{exp.company}</Text>
-                  <Text style={pdfStyles.durationText}>{exp.duration}</Text>
-                </View>
-                <Text style={pdfStyles.role}>{exp.role}</Text>
-                <Text style={pdfStyles.workDescription}>{exp.work}</Text>
-                {index < cvData.experience.length - 1 && (
-                  <View style={pdfStyles.divider} />
-                )}
-              </View>
+      {/* Projects */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Projects</Text>
+        {cvData.projects.map((project, index) => (
+          <View key={index} style={pdfStyles.projectItem}>
+            <Text style={pdfStyles.projectTitle}>{project.title}</Text>
+            <Text style={pdfStyles.projectRole}>{project.role}</Text>
+            <Text style={pdfStyles.projectDescription}>
+              {project.description}
+            </Text>
+            <View style={pdfStyles.projectTech}>
+              {project.technologies.map((tech, idx) => (
+                <Text key={idx} style={pdfStyles.projectTechChip}>
+                  {tech}
+                </Text>
+              ))}
+            </View>
+            {project.highlights.slice(0, 8).map((highlight, idx) => (
+              <Text key={idx} style={pdfStyles.projectHighlight}>
+                • {highlight}
+              </Text>
             ))}
           </View>
+        ))}
+      </View>
 
-          {/* Skills Section */}
-          <View style={pdfStyles.section}>
-            <Text style={pdfStyles.sectionTitle}>Skills</Text>
-            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-              {cvData.skills.map((skill, index) => (
-                <Text key={index} style={pdfStyles.skillChip}>
-                  {skill}
-                </Text>
-              ))}
-            </View>
-          </View>
+      {/* Achievements */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Achievements</Text>
+        {cvData.achievements.map((achievement, idx) => (
+          <Text key={idx} style={pdfStyles.achievementItem}>
+            • {achievement}
+          </Text>
+        ))}
+      </View>
 
-          {/* Projects Section - PDF with TWO COLUMN GRID */}
-          <View style={pdfStyles.section}>
-            <Text style={pdfStyles.sectionTitle}>Projects</Text>
-            <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
-              {cvData.projects.map((project, index) => (
-                <View
-                  key={index}
-                  style={{
-                    width: "50%",
-                    paddingRight: index % 2 === 0 ? 4 : 0,
-                    paddingLeft: index % 2 === 1 ? 4 : 0,
-                    marginBottom: 8,
-                  }}
-                >
-                  <View style={pdfStyles.projectItem}>
-                    <Text style={pdfStyles.projectTitle}>{project.title}</Text>
-                    <Text style={pdfStyles.projectRole}>
-                      {project.role} • {project.codeLines} lines
-                    </Text>
-                    <Text style={pdfStyles.projectDescription}>
-                      {project.description}
-                    </Text>
-                    <View style={pdfStyles.projectTech}>
-                      {project.technologies.map((tech, idx) => (
-                        <Text key={idx} style={pdfStyles.projectTechChip}>
-                          {tech}
-                        </Text>
-                      ))}
-                    </View>
-                    {project.highlights.map((highlight, idx) => (
-                      <Text key={idx} style={pdfStyles.projectHighlight}>
-                        • {highlight}
-                      </Text>
-                    ))}
-                  </View>
-                </View>
-              ))}
+      {/* Certifications */}
+      {cvData.certifications.length > 0 && (
+        <View style={pdfStyles.section}>
+          <Text style={pdfStyles.sectionTitle}>Certifications</Text>
+          {cvData.certifications.map((cert, index) => (
+            <View key={index} style={pdfStyles.certificationItem}>
+              <Text style={pdfStyles.certificationName}>{cert.name}</Text>
+              <Text style={pdfStyles.certificationIssuer}>
+                {cert.issuer}, {cert.year}
+              </Text>
+              {cert.link && (
+                <PDFLink src={cert.link} style={pdfStyles.link}>
+                  View Certificate
+                </PDFLink>
+              )}
             </View>
-          </View>
+          ))}
+        </View>
+      )}
 
-          {/* Interests Section */}
-          <View style={pdfStyles.section}>
-            <Text style={pdfStyles.sectionTitle}>Interests</Text>
-            <View style={pdfStyles.interestsContainer}>
-              {cvData.interests.map((interest, index) => (
-                <Text key={index} style={pdfStyles.interestChip}>
-                  {interest}
-                </Text>
-              ))}
-            </View>
+      {/* Languages */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Languages</Text>
+        {cvData.languages.map((lang, index) => (
+          <View key={index} style={pdfStyles.languageItem}>
+            <Text style={pdfStyles.language}>{lang.language}</Text>
+            <Text style={pdfStyles.proficiency}>({lang.proficiency})</Text>
           </View>
+        ))}
+      </View>
+
+      {/* Interests */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Interests</Text>
+        <View style={pdfStyles.interestsContainer}>
+          {cvData.interests.map((interest, index) => (
+            <Text key={index} style={pdfStyles.interestChip}>
+              {interest}
+            </Text>
+          ))}
         </View>
       </View>
     </Page>
@@ -673,8 +756,13 @@ const CVApp = () => {
 
   const handleDownloadPDF = async () => {
     try {
-      const dataUrl = await toDataURL(cvData.personalInfo.profileImage);
-      const blob = await pdf(<CVPDFDocument imageData={dataUrl} />).toBlob();
+      const [dataUrl, companyLogo] = await Promise.all([
+        toDataURL(cvData.personalInfo.profileImage),
+        toDataURL("/sainicollection-logo.png"),
+      ]);
+      const blob = await pdf(
+        <CVPDFDocument imageData={dataUrl} companyLogoData={companyLogo} />,
+      ).toBlob();
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -780,7 +868,12 @@ const CVApp = () => {
                     }}
                   />
                   <Box sx={{ textAlign: isMobile ? "center" : "left" }}>
-                    <Typography variant="h4" component="h1" gutterBottom>
+                    <Typography
+                      variant="h4"
+                      component="h1"
+                      gutterBottom
+                      sx={{ letterSpacing: 1 }}
+                    >
                       {cvData.personalInfo.name}
                     </Typography>
                     <Typography
@@ -788,6 +881,7 @@ const CVApp = () => {
                       component="h2"
                       color="primary"
                       gutterBottom
+                      sx={{ letterSpacing: 1 }}
                     >
                       {cvData.personalInfo.jobTitle}
                     </Typography>
@@ -800,669 +894,506 @@ const CVApp = () => {
                         justifyContent: isMobile ? "center" : "flex-start",
                       }}
                     >
-                      <Typography variant="body2">
+                      <Typography variant="body2" sx={{ letterSpacing: 1 }}>
                         {cvData.personalInfo.email}
                       </Typography>
-                      <Typography variant="body2">•</Typography>
-                      <Typography variant="body2">
+                      <Typography variant="body2" sx={{ letterSpacing: 1 }}>
+                        •
+                      </Typography>
+                      <Typography variant="body2" sx={{ letterSpacing: 1 }}>
                         {cvData.personalInfo.phone}
                       </Typography>
-                      <Typography variant="body2">•</Typography>
+                      <Typography variant="body2" sx={{ letterSpacing: 1 }}>
+                        •
+                      </Typography>
                       <Link
                         href={cvData.personalInfo.linkedin}
                         target="_blank"
                         rel="noopener"
                         variant="body2"
+                        sx={{
+                          textDecoration: "none",
+                          "&:hover": { textDecoration: "underline" },
+                          letterSpacing: 1,
+                        }}
                       >
-                        LinkedIn - Jatin-Developer
+                        linkedin - Jatin-Developer
                       </Link>
                     </Box>
                   </Box>
                 </Box>
               </Grid>
 
-              {/* Single column layout for mobile */}
-              {isMobile ? (
-                <Grid item xs={12}>
-                  <Box
-                    sx={{ display: "flex", flexDirection: "column", gap: 2 }}
-                  >
-                    {/* Professional Summary */}
-                    <Card>
-                      <CardContent>
-                        <Typography
-                          variant="h5"
-                          component="h3"
-                          gutterBottom
-                          color="primary"
-                        >
-                          Professional Summary
-                        </Typography>
-                        <Typography
-                          variant="body1"
-                          sx={{ whiteSpace: "pre-line", lineHeight: 1.6 }}
-                        >
-                          {cvData.personalInfo.summary}
-                        </Typography>
-                      </CardContent>
-                    </Card>
+              {/* Single Column Layout for both mobile and desktop */}
+              <Grid item xs={12}>
+                <Box sx={{ display: "flex", flexDirection: "column", gap: 3 }}>
+                  {/* Professional Summary */}
+                  <Card>
+                    <CardContent>
+                      <Typography
+                        variant="h5"
+                        component="h3"
+                        gutterBottom
+                        color="primary"
+                        sx={{ letterSpacing: 1 }}
+                      >
+                        Professional Summary
+                      </Typography>
+                      <Typography
+                        variant="body1"
+                        sx={{
+                          whiteSpace: "pre-line",
+                          lineHeight: 1.6,
+                          letterSpacing: 1,
+                        }}
+                      >
+                        {cvData.personalInfo.summary}
+                      </Typography>
+                    </CardContent>
+                  </Card>
 
-                    {/* Experience Section */}
-                    <Card>
-                      <CardContent>
-                        <Typography
-                          variant="h5"
-                          component="h3"
-                          gutterBottom
-                          color="primary"
-                        >
-                          Professional Experience
-                        </Typography>
-                        {cvData.experience.map((exp, index) => (
-                          <Box key={index} sx={{ mb: 3 }}>
-                            <Box
-                              sx={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                alignItems: "flex-start",
-                                flexDirection: "column",
-                              }}
-                            >
-                              <Typography variant="subtitle1" fontWeight="bold">
-                                {exp.company}
-                              </Typography>
-                              <Typography
-                                variant="body2"
-                                color="text.secondary"
-                                sx={{ mt: 0.5 }}
-                              >
-                                {exp.duration}
-                              </Typography>
-                            </Box>
-                            <Typography
-                              variant="body2"
-                              gutterBottom
-                              sx={{ fontStyle: "italic" }}
-                            >
-                              {exp.role}
-                            </Typography>
-                            <Typography
-                              variant="body2"
-                              sx={{ whiteSpace: "pre-line", lineHeight: 1.6 }}
-                            >
-                              {exp.work}
-                            </Typography>
-                            {index < cvData.experience.length - 1 && (
-                              <Divider sx={{ mt: 2 }} />
-                            )}
-                          </Box>
-                        ))}
-                      </CardContent>
-                    </Card>
-
-                    {/* Skills Section */}
-                    <Card>
-                      <CardContent>
-                        <Typography
-                          variant="h5"
-                          component="h3"
-                          gutterBottom
-                          color="primary"
-                        >
-                          Skills
-                        </Typography>
-                        <Box
-                          sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}
-                        >
-                          {cvData.skills.map((skill, index) => (
-                            <Chip
-                              key={index}
-                              label={skill}
-                              variant="outlined"
-                              sx={{
-                                mb: 1,
-                                mr: 0.5,
-                                borderColor: "primary.main",
-                                color: "text.primary",
-                                fontSize: "0.7rem",
-                              }}
-                            />
-                          ))}
-                        </Box>
-                      </CardContent>
-                    </Card>
-
-                    {/* Education Section */}
-                    <Card>
-                      <CardContent>
-                        <Typography
-                          variant="h5"
-                          component="h3"
-                          gutterBottom
-                          color="primary"
-                        >
-                          Education
-                        </Typography>
-                        {cvData.education.map((edu, index) => (
-                          <Box key={index} sx={{ mb: 2 }}>
-                            <Typography variant="subtitle1" fontWeight="bold">
-                              {edu.degree}
-                            </Typography>
-                            <Typography variant="body2">
-                              {edu.institution}
-                            </Typography>
-                            <Typography variant="body2" color="text.secondary">
-                              {edu.duration}
-                            </Typography>
-                          </Box>
-                        ))}
-                      </CardContent>
-                    </Card>
-
-                    {/* Certifications Section */}
-                    {cvData.certifications.length > 0 && (
-                      <Card>
-                        <CardContent>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            gutterBottom
-                            color="primary"
-                          >
-                            Certifications
-                          </Typography>
-                          {cvData.certifications.map((cert, index) => (
-                            <Box key={index} sx={{ mb: 2 }}>
-                              <Typography variant="subtitle1" fontWeight="bold">
-                                {cert.name}
-                              </Typography>
-                              <Typography variant="body2">
-                                {cert.issuer}, {cert.year}
-                              </Typography>
-                              {cert.link && (
-                                <Link
-                                  href={cert.link}
-                                  target="_blank"
-                                  rel="noopener"
-                                  variant="body2"
-                                  sx={{ display: "block", mt: 0.5 }}
-                                >
-                                  View Certificate
-                                </Link>
-                              )}
-                            </Box>
-                          ))}
-                        </CardContent>
-                      </Card>
-                    )}
-
-                    {/* Languages Section */}
-                    <Card>
-                      <CardContent>
-                        <Typography
-                          variant="h5"
-                          component="h3"
-                          gutterBottom
-                          color="primary"
-                        >
-                          Languages
-                        </Typography>
-                        {cvData.languages.map((lang, index) => (
+                  {/* Professional Experience */}
+                  <Card>
+                    <CardContent>
+                      <Typography
+                        variant="h5"
+                        component="h3"
+                        gutterBottom
+                        color="primary"
+                        sx={{ letterSpacing: 1 }}
+                      >
+                        Professional Experience
+                      </Typography>
+                      {cvData.experience.map((exp, index) => (
+                        <Box key={index} sx={{ mb: 3 }}>
                           <Box
-                            key={index}
                             sx={{
                               display: "flex",
                               justifyContent: "space-between",
-                              mb: 1,
+                              alignItems: "center",
+                              flexWrap: "wrap",
                             }}
                           >
-                            <Typography variant="body2">
-                              {lang.language}
-                            </Typography>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                alignItems: "center",
+                                flexDirection: "column",
+                                gap: 0.5,
+                              }}
+                            >
+                              <Typography
+                                variant="subtitle1"
+                                fontWeight="bold"
+                                sx={{ letterSpacing: 1 }}
+                              >
+                                <Link
+                                  href={exp.companyLink}
+                                  target="_blank"
+                                  rel="noopener"
+                                  sx={{
+                                    textDecoration: "none",
+                                    "&:hover": { textDecoration: "underline" },
+                                  }}
+                                >
+                                  {exp.company}
+                                </Link>
+                              </Typography>
+                              <Typography
+                                variant="subtitle1"
+                                fontWeight="bold"
+                                gutterBottom
+                                sx={{
+                                  fontStyle: "italic",
+                                  ml: 4,
+                                  letterSpacing: 1,
+                                }}
+                              >
+                                {exp.role}
+                              </Typography>
+                            </Box>
                             <Typography variant="body2" color="text.secondary">
-                              ({lang.proficiency})
+                              {exp.duration}
                             </Typography>
                           </Box>
-                        ))}
-                      </CardContent>
-                    </Card>
 
-                    {/* Interests Section */}
-                    <Card>
-                      <CardContent>
-                        <Typography
-                          variant="h5"
-                          component="h3"
-                          gutterBottom
-                          color="primary"
-                        >
-                          Interests
-                        </Typography>
-                        <Box
-                          sx={{ display: "flex", flexWrap: "wrap", gap: 0.5 }}
-                        >
-                          {cvData.interests.map((interest, index) => (
-                            <Chip
-                              key={index}
-                              label={interest}
-                              size="small"
-                              variant="outlined"
-                              sx={{
-                                mb: 1,
-                                mr: 0.5,
-                                borderColor: "secondary.main",
-                                color: "text.primary",
-                                fontSize: "0.7rem",
-                              }}
-                            />
-                          ))}
+                          <List dense disablePadding sx={{ ml: 5 }}>
+                            {exp.work.map((item, idx) => (
+                              <ListItem
+                                key={idx}
+                                disablePadding
+                                sx={{ alignItems: "flex-start", mb: 0.5 }}
+                              >
+                                <ListItemIcon sx={{ minWidth: 24, mt: 1.3 }}>
+                                  <FiberManualRecord
+                                    sx={{
+                                      fontSize: 11,
+                                      color: "primary.main",
+                                    }}
+                                  />
+                                </ListItemIcon>
+                                <ListItemText
+                                  primary={item}
+                                  primaryTypographyProps={{
+                                    variant: "body2",
+                                    sx: { lineHeight: 1.6, letterSpacing: 1 },
+                                  }}
+                                />
+                              </ListItem>
+                            ))}
+                          </List>
+                          {index < cvData.experience.length - 1 && (
+                            <Divider sx={{ mt: 2 }} />
+                          )}
                         </Box>
-                      </CardContent>
-                    </Card>
+                      ))}
+                    </CardContent>
+                  </Card>
 
-                    {/* Projects Section - Bottom for Mobile */}
-                    <Card>
-                      <CardContent>
-                        <Typography
-                          variant="h5"
-                          component="h3"
-                          gutterBottom
-                          color="primary"
-                        >
-                          Projects
-                        </Typography>
-                        {cvData.projects.map((project, index) => (
-                          <Box key={index} sx={{ mb: 3 }}>
-                            <Typography variant="subtitle1" fontWeight="bold">
-                              {project.title}
-                            </Typography>
+                  {/* Education */}
+                  <Card>
+                    <CardContent>
+                      <Typography
+                        variant="h5"
+                        component="h3"
+                        gutterBottom
+                        color="primary"
+                        sx={{ letterSpacing: 1 }}
+                      >
+                        Education
+                      </Typography>
+                      {cvData.education.map((edu, index) => (
+                        <Box key={index} sx={{ mb: 2 }}>
+                          <Typography
+                            variant="subtitle1"
+                            fontWeight="bold"
+                            sx={{ letterSpacing: 1 }}
+                          >
+                            {edu.degree}
+                          </Typography>
+                          <Typography variant="body2" sx={{ letterSpacing: 1 }}>
+                            {edu.institution}
+                          </Typography>
+                          <Typography
+                            variant="body2"
+                            color="primary"
+                            sx={{ fontStyle: "italic" }}
+                          >
+                            {edu.duration}
+                          </Typography>
+                        </Box>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Technical Skills */}
+                  <Card>
+                    <CardContent>
+                      <Typography
+                        variant="h5"
+                        component="h3"
+                        gutterBottom
+                        color="primary"
+                        sx={{ letterSpacing: 1 }}
+                      >
+                        Technical Skills
+                      </Typography>
+                      {Object.entries(cvData.skills).map(
+                        ([category, skills]) => (
+                          <Box key={category} sx={{ mb: 2 }}>
                             <Typography
-                              variant="body2"
-                              color="primary"
-                              sx={{ fontStyle: "italic", mb: 0.5 }}
+                              variant="subtitle2"
+                              color="text.secondary"
+                              sx={{
+                                fontWeight: "bold",
+                                mb: 1,
+                                letterSpacing: 1,
+                              }}
                             >
-                              {project.role} • {project.codeLines} lines
-                            </Typography>
-                            <Typography
-                              variant="body2"
-                              sx={{ lineHeight: 1.6, mb: 1 }}
-                            >
-                              {project.description}
+                              {category.charAt(0).toUpperCase() +
+                                category.slice(1)}
                             </Typography>
                             <Box
                               sx={{
                                 display: "flex",
                                 flexWrap: "wrap",
-                                gap: 0.5,
-                                mb: 1,
+                                gap: 1,
                               }}
                             >
-                              {project.technologies.map((tech, idx) => (
+                              {skills.map((skill, index) => (
                                 <Chip
-                                  key={idx}
-                                  label={tech}
-                                  size="small"
+                                  key={index}
+                                  label={skill}
                                   variant="outlined"
                                   sx={{
-                                    fontSize: "0.65rem",
-                                    borderColor: "secondary.main",
+                                    mb: 1,
+                                    mr: 1,
+                                    borderColor: "primary.main",
+                                    color: "text.primary",
+                                    letterSpacing: 1,
                                   }}
                                 />
                               ))}
                             </Box>
-                            <Box component="ul" sx={{ m: 0, pl: 2 }}>
-                              {project.highlights.map((highlight, idx) => (
-                                <Typography
-                                  component="li"
-                                  variant="body2"
-                                  key={idx}
-                                  sx={{ fontSize: "0.8rem" }}
-                                >
-                                  {highlight}
-                                </Typography>
-                              ))}
-                            </Box>
-                            {index < cvData.projects.length - 1 && (
-                              <Divider sx={{ mt: 2 }} />
+                          </Box>
+                        ),
+                      )}
+                    </CardContent>
+                  </Card>
+
+                  {/* Projects */}
+                  <Card>
+                    <CardContent>
+                      <Typography
+                        variant="h5"
+                        component="h3"
+                        gutterBottom
+                        color="primary"
+                        sx={{ letterSpacing: 1 }}
+                      >
+                        Projects
+                      </Typography>
+                      {cvData.projects.map((project, index) => (
+                        <Box key={index} sx={{ mb: 3 }}>
+                          <Typography
+                            variant="subtitle1"
+                            fontWeight="bold"
+                            sx={{ letterSpacing: 1 }}
+                          >
+                            {project.title}
+                          </Typography>
+                          <Typography
+                            variant="subtitle1"
+                            fontWeight="bold"
+                            gutterBottom
+                            sx={{
+                              fontStyle: "italic",
+                              letterSpacing: 1,
+                            }}
+                          >
+                            {project.role}
+                          </Typography>
+                          <Typography
+                            variant="body1"
+                            sx={{
+                              whiteSpace: "pre-line",
+                              lineHeight: 1.6,
+                              letterSpacing: 1,
+                              mb: 2,
+                            }}
+                          >
+                            {project.description}
+                          </Typography>
+                          <Box
+                            sx={{
+                              display: "flex",
+                              flexWrap: "wrap",
+                              gap: 3,
+                              mb: 2,
+                            }}
+                          >
+                            {project.technologies.map((tech, idx) => (
+                              <Chip
+                                key={idx}
+                                label={tech}
+                                size="small"
+                                variant="outlined"
+                                sx={{
+                                  borderColor: "secondary.main",
+                                  color: "text.primary",
+                                  letterSpacing: 1,
+                                }}
+                              />
+                            ))}
+                          </Box>
+                          <List dense disablePadding>
+                            {project.highlights.map((highlight, idx) => (
+                              <ListItem
+                                key={idx}
+                                disablePadding
+                                sx={{ alignItems: "flex-start", mb: 0.3 }}
+                              >
+                                <ListItemIcon sx={{ minWidth: 24, mt: 1.3 }}>
+                                  <FiberManualRecord
+                                    sx={{
+                                      fontSize: 11,
+                                      color: "primary.main",
+                                    }}
+                                  />
+                                </ListItemIcon>
+                                <ListItemText
+                                  primary={highlight}
+                                  primaryTypographyProps={{
+                                    variant: "body2",
+                                    sx: {
+                                      fontSize: "0.9rem",
+                                      lineHeight: 1.5,
+                                      letterSpacing: 1,
+                                    },
+                                  }}
+                                />
+                              </ListItem>
+                            ))}
+                          </List>
+                          {index < cvData.projects.length - 1 && (
+                            <Divider sx={{ mt: 2 }} />
+                          )}
+                        </Box>
+                      ))}
+                    </CardContent>
+                  </Card>
+
+                  {/* Achievements */}
+                  <Card>
+                    <CardContent>
+                      <Typography
+                        variant="h5"
+                        component="h3"
+                        gutterBottom
+                        color="primary"
+                        sx={{ letterSpacing: 1 }}
+                      >
+                        Achievements
+                      </Typography>
+                      <List dense disablePadding>
+                        {cvData.achievements.map((achievement, idx) => (
+                          <ListItem
+                            key={idx}
+                            disablePadding
+                            sx={{ alignItems: "flex-start", mb: 0.5 }}
+                          >
+                            <ListItemIcon sx={{ minWidth: 24, mt: 1.3 }}>
+                              <FiberManualRecord
+                                sx={{ fontSize: 11, color: "primary.main" }}
+                              />
+                            </ListItemIcon>
+                            <ListItemText
+                              primary={achievement}
+                              primaryTypographyProps={{
+                                variant: "body2",
+                                sx: { lineHeight: 1.6, letterSpacing: 1 },
+                              }}
+                            />
+                          </ListItem>
+                        ))}
+                      </List>
+                    </CardContent>
+                  </Card>
+
+                  {/* Certifications */}
+                  {cvData.certifications.length > 0 && (
+                    <Card>
+                      <CardContent>
+                        <Typography
+                          variant="h5"
+                          component="h3"
+                          gutterBottom
+                          color="primary"
+                          sx={{ letterSpacing: 1 }}
+                        >
+                          Certifications
+                        </Typography>
+                        {cvData.certifications.map((cert, index) => (
+                          <Box key={index} sx={{ mb: 2 }}>
+                            <Typography
+                              variant="subtitle1"
+                              fontWeight="bold"
+                              sx={{ letterSpacing: 1 }}
+                            >
+                              {cert.name}
+                            </Typography>
+                            <Typography
+                              variant="body2"
+                              sx={{ letterSpacing: 1 }}
+                            >
+                              {cert.issuer}, {cert.year}
+                            </Typography>
+                            {cert.link && (
+                              <Link
+                                href={cert.link}
+                                target="_blank"
+                                rel="noopener"
+                                variant="body2"
+                                sx={{ display: "block", mt: 0.5 }}
+                              >
+                                View Certificate
+                              </Link>
                             )}
                           </Box>
                         ))}
                       </CardContent>
                     </Card>
-                  </Box>
-                </Grid>
-              ) : (
-                /* Desktop layout - Two Columns */
-                <>
-                  <Grid item xs={12} md={4}>
-                    <Box
-                      sx={{ display: "flex", flexDirection: "column", gap: 3 }}
-                    >
-                      {/* Education Section */}
-                      <Card>
-                        <CardContent>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            gutterBottom
-                            color="primary"
-                          >
-                            Education
-                          </Typography>
-                          {cvData.education.map((edu, index) => (
-                            <Box key={index} sx={{ mb: 2 }}>
-                              <Typography variant="subtitle1" fontWeight="bold">
-                                {edu.degree}
-                              </Typography>
-                              <Typography variant="body2">
-                                {edu.institution}
-                              </Typography>
-                              <Typography
-                                variant="body2"
-                                color="text.secondary"
-                              >
-                                {edu.duration}
-                              </Typography>
-                            </Box>
-                          ))}
-                        </CardContent>
-                      </Card>
+                  )}
 
-                      {/* Certifications Section */}
-                      {cvData.certifications.length > 0 && (
-                        <Card>
-                          <CardContent>
-                            <Typography
-                              variant="h5"
-                              component="h3"
-                              gutterBottom
-                              color="primary"
-                            >
-                              Certifications
-                            </Typography>
-                            {cvData.certifications.map((cert, index) => (
-                              <Box key={index} sx={{ mb: 2 }}>
-                                <Typography
-                                  variant="subtitle1"
-                                  fontWeight="bold"
-                                >
-                                  {cert.name}
-                                </Typography>
-                                <Typography variant="body2">
-                                  {cert.issuer}, {cert.year}
-                                </Typography>
-                                {cert.link && (
-                                  <Link
-                                    href={cert.link}
-                                    target="_blank"
-                                    rel="noopener"
-                                    variant="body2"
-                                    sx={{ display: "block", mt: 0.5 }}
-                                  >
-                                    View Certificate
-                                  </Link>
-                                )}
-                              </Box>
-                            ))}
-                          </CardContent>
-                        </Card>
-                      )}
+                  {/* Languages */}
+                  <Card>
+                    <CardContent>
+                      <Typography
+                        variant="h5"
+                        component="h3"
+                        gutterBottom
+                        color="primary"
+                        sx={{ letterSpacing: 1 }}
+                      >
+                        Languages
+                      </Typography>
+                      {cvData.languages.map((lang, index) => (
+                        <Box
+                          key={index}
+                          sx={{
+                            display: "flex",
+                            justifyContent: "space-between",
+                            mb: 1,
+                          }}
+                        >
+                          <Typography variant="body2" sx={{ letterSpacing: 3 }}>
+                            {lang.language}
+                          </Typography>
+                          <Typography
+                            variant="body2"
+                            color="text.secondary"
+                            sx={{ letterSpacing: 2 }}
+                          >
+                            ({lang.proficiency})
+                          </Typography>
+                        </Box>
+                      ))}
+                    </CardContent>
+                  </Card>
 
-                      {/* Languages Section */}
-                      <Card>
-                        <CardContent>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            gutterBottom
-                            color="primary"
-                          >
-                            Languages
-                          </Typography>
-                          {cvData.languages.map((lang, index) => (
-                            <Box
-                              key={index}
-                              sx={{
-                                display: "flex",
-                                justifyContent: "space-between",
-                                mb: 1,
-                              }}
-                            >
-                              <Typography variant="body2">
-                                {lang.language}
-                              </Typography>
-                              <Typography
-                                variant="body2"
-                                color="text.secondary"
-                              >
-                                ({lang.proficiency})
-                              </Typography>
-                            </Box>
-                          ))}
-                        </CardContent>
-                      </Card>
-
-                      {/* Interests Section - Left Column */}
-                      <Card>
-                        <CardContent>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            gutterBottom
-                            color="primary"
-                          >
-                            Interests
-                          </Typography>
-                          <Box
-                            sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}
-                          >
-                            {cvData.interests.map((interest, index) => (
-                              <Chip
-                                key={index}
-                                label={interest}
-                                size="small"
-                                variant="outlined"
-                                sx={{
-                                  mb: 1,
-                                  mr: 1,
-                                  borderColor: "secondary.main",
-                                  color: "text.primary",
-                                }}
-                              />
-                            ))}
-                          </Box>
-                        </CardContent>
-                      </Card>
-                    </Box>
-                  </Grid>
-
-                  <Grid item xs={12} md={8}>
-                    <Box
-                      sx={{ display: "flex", flexDirection: "column", gap: 3 }}
-                    >
-                      {/* Professional Summary */}
-                      <Card>
-                        <CardContent>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            gutterBottom
-                            color="primary"
-                          >
-                            Professional Summary
-                          </Typography>
-                          <Typography
-                            variant="body1"
-                            sx={{ whiteSpace: "pre-line", lineHeight: 1.6 }}
-                          >
-                            {cvData.personalInfo.summary}
-                          </Typography>
-                        </CardContent>
-                      </Card>
-
-                      {/* Experience Section */}
-                      <Card>
-                        <CardContent>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            gutterBottom
-                            color="primary"
-                          >
-                            Professional Experience
-                          </Typography>
-                          {cvData.experience.map((exp, index) => (
-                            <Box key={index} sx={{ mb: 3 }}>
-                              <Box
-                                sx={{
-                                  display: "flex",
-                                  justifyContent: "space-between",
-                                  alignItems: "flex-start",
-                                }}
-                              >
-                                <Typography
-                                  variant="subtitle1"
-                                  fontWeight="bold"
-                                >
-                                  {exp.company}
-                                </Typography>
-                                <Typography
-                                  variant="body2"
-                                  color="text.secondary"
-                                >
-                                  {exp.duration}
-                                </Typography>
-                              </Box>
-                              <Typography
-                                variant="body2"
-                                gutterBottom
-                                sx={{ fontStyle: "italic" }}
-                              >
-                                {exp.role}
-                              </Typography>
-                              <Typography
-                                variant="body2"
-                                sx={{ whiteSpace: "pre-line", lineHeight: 1.6 }}
-                              >
-                                {exp.work}
-                              </Typography>
-                              {index < cvData.experience.length - 1 && (
-                                <Divider sx={{ mt: 2 }} />
-                              )}
-                            </Box>
-                          ))}
-                        </CardContent>
-                      </Card>
-
-                      {/* Skills Section */}
-                      <Card>
-                        <CardContent>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            gutterBottom
-                            color="primary"
-                          >
-                            Skills
-                          </Typography>
-                          <Box
-                            sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}
-                          >
-                            {cvData.skills.map((skill, index) => (
-                              <Chip
-                                key={index}
-                                label={skill}
-                                variant="outlined"
-                                sx={{
-                                  mb: 1,
-                                  mr: 1,
-                                  borderColor: "primary.main",
-                                  color: "text.primary",
-                                }}
-                              />
-                            ))}
-                          </Box>
-                        </CardContent>
-                      </Card>
-
-                      {/* Projects Section - Bottom for Desktop (Full Width inside Right Column) */}
-                      <Card>
-                        <CardContent>
-                          <Typography
-                            variant="h5"
-                            component="h3"
-                            gutterBottom
-                            color="primary"
-                          >
-                            Projects
-                          </Typography>
-                          <Grid container spacing={2}>
-                            {cvData.projects.map((project, index) => (
-                              <Grid item xs={12} md={6} key={index}>
-                                <Box sx={{ height: "100%" }}>
-                                  <Typography
-                                    variant="subtitle1"
-                                    fontWeight="bold"
-                                  >
-                                    {project.title}
-                                  </Typography>
-                                  <Typography
-                                    variant="body2"
-                                    color="primary"
-                                    sx={{ fontStyle: "italic", mb: 0.5 }}
-                                  >
-                                    {project.role} • {project.codeLines} lines
-                                  </Typography>
-                                  <Typography
-                                    variant="body2"
-                                    sx={{ lineHeight: 1.6, mb: 1 }}
-                                  >
-                                    {project.description}
-                                  </Typography>
-                                  <Box
-                                    sx={{
-                                      display: "flex",
-                                      flexWrap: "wrap",
-                                      gap: 0.5,
-                                      mb: 1,
-                                    }}
-                                  >
-                                    {project.technologies.map((tech, idx) => (
-                                      <Chip
-                                        key={idx}
-                                        label={tech}
-                                        size="small"
-                                        variant="outlined"
-                                        sx={{
-                                          borderColor: "secondary.main",
-                                          color: "text.primary",
-                                        }}
-                                      />
-                                    ))}
-                                  </Box>
-                                  <Box component="ul" sx={{ m: 0, pl: 2 }}>
-                                    {project.highlights.map(
-                                      (highlight, idx) => (
-                                        <Typography
-                                          component="li"
-                                          variant="body2"
-                                          key={idx}
-                                        >
-                                          {highlight}
-                                        </Typography>
-                                      ),
-                                    )}
-                                  </Box>
-                                </Box>
-                              </Grid>
-                            ))}
-                          </Grid>
-                        </CardContent>
-                      </Card>
-                    </Box>
-                  </Grid>
-                </>
-              )}
+                  {/* Interests */}
+                  <Card>
+                    <CardContent>
+                      <Typography
+                        variant="h5"
+                        component="h3"
+                        gutterBottom
+                        color="primary"
+                        sx={{ letterSpacing: 1 }}
+                      >
+                        Interests
+                      </Typography>
+                      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1 }}>
+                        {cvData.interests.map((interest, index) => (
+                          <Chip
+                            key={index}
+                            label={interest}
+                            size="medium"
+                            variant="outlined"
+                            sx={{
+                              mb: 1,
+                              mr: 1,
+                              borderColor: "secondary.main",
+                              color: "text.primary",
+                              letterSpacing: 1,
+                            }}
+                          />
+                        ))}
+                      </Box>
+                    </CardContent>
+                  </Card>
+                </Box>
+              </Grid>
             </Grid>
           </Paper>
         </Box>
@@ -1508,7 +1439,10 @@ const CVApp = () => {
             <Typography
               variant="body2"
               component="span"
-              sx={{ fontSize: isMobile ? "0.75rem" : "0.875rem" }}
+              sx={{
+                fontSize: isMobile ? "0.75rem" : "0.875rem",
+                letterSpacing: 1,
+              }}
             >
               This profile is best experienced online for design and
               interactivity.
@@ -1519,6 +1453,7 @@ const CVApp = () => {
             sx={{
               fontSize: isMobile ? "0.75rem" : "0.875rem",
               textAlign: "center",
+              letterSpacing: 1,
             }}
           >
             If you require a standardized version for recruitment or applicant
