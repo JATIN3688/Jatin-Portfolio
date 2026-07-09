@@ -87,9 +87,46 @@ const cvData = {
         "Participated in bug fixing, feature enhancements and deployment support.",
         "Currently contributing to ongoing feature development and UI improvements of live production projects.",
       ],
+      keyProjects: [
+        {
+          name: "HR Management Portal",
+        },
+        {
+          name: "SainiCollection Website",
+          link: "https://sainicollection.com",
+        },
+      ],
     },
   ],
   projects: [
+    {
+      title: "SainiCollection Website",
+      link: "https://sainicollection.com",
+      description:
+        "Designed and developed a modern, responsive single-page website for SainiCollection, a live commercial e-commerce platform. Created the complete user interface with engaging animations, seamless navigation, and mobile-first responsive design. Implemented contact form with backend API integration for customer inquiries and lead generation.",
+      technologies: [
+        "React.js",
+        "Material UI",
+        "JavaScript",
+        "REST API",
+        "Axios",
+        "Git",
+        "HTML",
+        "CSS",
+      ],
+      role: "Frontend Developer",
+      highlights: [
+        "Designed and developed the complete UI from scratch.",
+        "Created a fully responsive single-page application.",
+        "Built modern, visually appealing user interface with smooth animations.",
+        "Implemented contact form with backend API integration.",
+        "Connected form submissions to backend services using Axios.",
+        "Ensured cross-browser compatibility and mobile responsiveness.",
+        "Optimized performance for fast loading times.",
+        "Maintained clean, reusable component architecture.",
+        "Collaborated with backend team for seamless API integration.",
+      ],
+    },
     {
       title: "HR Management Portal",
       description:
@@ -450,6 +487,19 @@ const pdfStyles = StyleSheet.create({
     marginBottom: 3,
     paddingLeft: 6,
   },
+  keyProjectsTitle: {
+    fontSize: 10,
+    fontWeight: "bold",
+    marginTop: 5,
+    marginBottom: 3,
+    letterSpacing: 1,
+  },
+  keyProjectItem: {
+    fontSize: 12,
+    marginBottom: 2,
+    paddingLeft: 6,
+    letterSpacing: 1,
+  },
   skillChip: {
     fontSize: 8,
     fontWeight: "bold",
@@ -582,7 +632,7 @@ const CVPDFDocument = ({ imageData, companyLogoData }) => (
             <Text>{cvData.personalInfo.phone}</Text>
             <Text>•</Text>
             <PDFLink src={cvData.personalInfo.linkedin} style={pdfStyles.link}>
-              LinkedIn - Jatin-Developer
+              www.linkedin.com/in/jatin-developer/
             </PDFLink>
           </View>
         </View>
@@ -610,6 +660,24 @@ const CVPDFDocument = ({ imageData, companyLogoData }) => (
               <Text key={idx} style={pdfStyles.workBullet}>
                 • {item}
               </Text>
+            ))}
+            {/* Key Projects in PDF */}
+            <Text style={pdfStyles.keyProjectsTitle}>Key Projects:</Text>
+            {exp.keyProjects.map((project, idx) => (
+              <View key={idx}>
+                {project.link ? (
+                  <View style={{ flexDirection: "row", alignItems: "center" }}>
+                    <Text style={pdfStyles.keyProjectItem}>
+                      • {project.name}
+                    </Text>
+                    <PDFLink src={project.link} style={pdfStyles.link}>
+                      ({project.link})
+                    </PDFLink>
+                  </View>
+                ) : (
+                  <Text style={pdfStyles.keyProjectItem}>• {project.name}</Text>
+                )}
+              </View>
             ))}
             {index < cvData.experience.length - 1 && (
               <View style={{ marginBottom: 4 }} />
@@ -662,7 +730,14 @@ const CVPDFDocument = ({ imageData, companyLogoData }) => (
         <Text style={pdfStyles.sectionTitle}>Projects</Text>
         {cvData.projects.map((project, index) => (
           <View key={index} style={pdfStyles.projectItem}>
-            <Text style={pdfStyles.projectTitle}>{project.title}</Text>
+            <View style={{ flexDirection: "row", alignItems: "center" }}>
+              <Text style={pdfStyles.projectTitle}>{project.title}</Text>
+              {project.link && (
+                <PDFLink src={project.link} style={pdfStyles.link}>
+                  ({project.link})
+                </PDFLink>
+              )}
+            </View>
             <Text style={pdfStyles.projectRole}>{project.role}</Text>
             <Text style={pdfStyles.projectDescription}>
               {project.description}
@@ -917,7 +992,7 @@ const CVApp = () => {
                           letterSpacing: 1,
                         }}
                       >
-                        linkedin - Jatin-Developer
+                        www.linkedin.com/in/jatin-developer/
                       </Link>
                     </Box>
                   </Box>
@@ -1042,6 +1117,61 @@ const CVApp = () => {
                               </ListItem>
                             ))}
                           </List>
+
+                          {/* Key Projects Section */}
+                          <Box sx={{ ml: 5, mt: 2 }}>
+                            <Typography
+                              variant="subtitle2"
+                              fontWeight="bold"
+                              sx={{ letterSpacing: 1 }}
+                            >
+                              Key Projects:
+                            </Typography>
+                            <Box
+                              sx={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: 0.5,
+                                ml: 2,
+                              }}
+                            >
+                              {exp.keyProjects.map((project, idx) => (
+                                <Box
+                                  key={idx}
+                                  sx={{
+                                    display: "flex",
+                                    alignItems: "center",
+                                    gap: 0.5,
+                                  }}
+                                >
+                                  <Typography
+                                    variant="body2"
+                                    sx={{ letterSpacing: 1 }}
+                                  >
+                                    • {project.name}
+                                  </Typography>
+                                  {project.link && (
+                                    <Link
+                                      href={project.link}
+                                      target="_blank"
+                                      rel="noopener"
+                                      variant="body2"
+                                      sx={{
+                                        fontSize: "0.8rem",
+                                        textDecoration: "none",
+                                        "&:hover": {
+                                          textDecoration: "underline",
+                                        },
+                                      }}
+                                    >
+                                      ({project.link})
+                                    </Link>
+                                  )}
+                                </Box>
+                              ))}
+                            </Box>
+                          </Box>
+
                           {index < cvData.experience.length - 1 && (
                             <Divider sx={{ mt: 2 }} />
                           )}
@@ -1155,13 +1285,36 @@ const CVApp = () => {
                       </Typography>
                       {cvData.projects.map((project, index) => (
                         <Box key={index} sx={{ mb: 3 }}>
-                          <Typography
-                            variant="subtitle1"
-                            fontWeight="bold"
-                            sx={{ letterSpacing: 1 }}
+                          <Box
+                            sx={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 1,
+                            }}
                           >
-                            {project.title}
-                          </Typography>
+                            <Typography
+                              variant="subtitle1"
+                              fontWeight="bold"
+                              sx={{ letterSpacing: 1 }}
+                            >
+                              {project.title}
+                            </Typography>
+                            {project.link && (
+                              <Link
+                                href={project.link}
+                                target="_blank"
+                                rel="noopener"
+                                variant="body2"
+                                sx={{
+                                  fontSize: "0.8rem",
+                                  textDecoration: "none",
+                                  "&:hover": { textDecoration: "underline" },
+                                }}
+                              >
+                                ({project.link})
+                              </Link>
+                            )}
+                          </Box>
                           <Typography
                             variant="subtitle1"
                             fontWeight="bold"
