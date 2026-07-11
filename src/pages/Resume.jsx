@@ -1,18 +1,9 @@
-import React, { useState, useRef } from "react";
 import {
-  ThemeProvider,
-  createTheme,
-  CssBaseline,
-  Container,
   Box,
   Button,
-  IconButton,
-  useMediaQuery,
 } from "@mui/material";
 import {
   Download,
-  Brightness4,
-  Brightness7,
   ArrowBack,
 } from "@mui/icons-material";
 import {
@@ -921,7 +912,6 @@ const browserStyles = {
 
 const Resume = () => {
   const navigate = useNavigate();
-  const isMobile = useMediaQuery("(max-width:600px)");
 
   const handleDownloadPDF = async () => {
     try {

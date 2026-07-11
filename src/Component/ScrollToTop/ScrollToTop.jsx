@@ -1,4 +1,3 @@
-import React, { useState, useEffect } from "react";
 import { Fab, Zoom, useScrollTrigger } from "@mui/material";
 import { KeyboardArrowUp } from "@mui/icons-material";
 

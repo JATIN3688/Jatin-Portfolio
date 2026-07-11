@@ -20,7 +20,6 @@ import {
   LinkedIn,
   GitHub,
   Send,
-  ArrowForward,
 } from "@mui/icons-material";
 import { motion } from "framer-motion";
 import SectionTitle from "../SectionTitle/SectionTitle";

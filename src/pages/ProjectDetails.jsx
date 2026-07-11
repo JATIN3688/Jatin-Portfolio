@@ -205,16 +205,6 @@ const ProjectDetails = () => {
     "Deployed on production server",
   ];
 
-  const scHighlights = [
-    "Designed and developed complete UI from scratch based on company requirements",
-    "Created a pixel-perfect, mobile-first responsive single-page application",
-    "Built modern user interface with engaging animations and smooth scrolling",
-    "Implemented contact form with backend API integration using Axios",
-    "Connected form submissions to backend services for lead generation",
-    "Ensured cross-browser compatibility across all major browsers",
-    "Optimized performance achieving fast page load times",
-    "Maintained clean, reusable component architecture for future scalability",
-  ];
 
   const scChallenges = [
     {

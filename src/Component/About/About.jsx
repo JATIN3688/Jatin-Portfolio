@@ -4,7 +4,6 @@ import {
   Container,
   Grid,
   Typography,
-  Chip,
   useTheme,
   Card,
   CardContent,
@@ -79,24 +78,6 @@ const About = () => {
       description: "Fast loading, smooth user experiences",
       color: "#f59e0b",
     },
-  ];
-
-  const atsKeywords = [
-    "React.js",
-    "JavaScript ES6+",
-    "Material UI",
-    "REST APIs",
-    "Axios",
-    "Redux Toolkit",
-    "Context API",
-    "Git",
-    "GitHub",
-    "HTML5",
-    "CSS3",
-    "Responsive Design",
-    "Figma",
-    "Postman",
-    "VS Code",
   ];
 
   const coreCompetencies = [
