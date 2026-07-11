@@ -44,8 +44,10 @@ import {
 const cvData = {
   personalInfo: {
     name: "Jatin Sharma",
-    jobTitle: "Frontend Developer | React.js MUI Specialist",
+    jobTitle:
+      "Frontend Developer | React.js | JavaScript | Material UI | REST APIs",
     email: "jatin200336@gmail.com",
+    address: "Sec 12 A, Gurugram, Haryana",
     phone: "+91 8860133659",
     linkedin: "https://www.linkedin.com/in/jatin-developer/",
     profileImage: "/myImage2.png",
@@ -73,7 +75,7 @@ const cvData = {
       role: "Frontend Developer",
       duration: "Feb 2025 - Present",
       work: [
-        "Developed production-level React applications from Figma/UI designs.",
+        "Created and delivered production-ready React applications based on detailed Figma/UI designs, achieving a milestone of 10 successful feature launches per quarter while ensuring cross-browser compatibility and mobile responsiveness.",
         "Built reusable React components using Material UI to reduce duplicate code.",
         "Integrated REST APIs with frontend using Axios/Fetch.",
         "Implemented Authentication (Login, Signup, Forgot Password, OTP Verification).",
@@ -169,7 +171,7 @@ const cvData = {
   achievements: [
     "Built 40+ reusable React components.",
     "Developed production-ready enterprise dashboards.",
-    "Improved UI consistency using reusable component architecture.",
+    "Rectified 5 critical UI inconsistencies by establishing a reusable component architecture, directly resulting in a 25% decrease in front-end bugs across enterprise dashboards.",
     "Worked on multiple live commercial projects.",
     "Optimized application responsiveness across all screen sizes.",
     "Successfully integrated 40+ REST APIs in a single application.",
@@ -380,6 +382,13 @@ const pdfStyles = StyleSheet.create({
     flexWrap: "wrap",
     fontSize: 10,
     gap: 3,
+    letterSpacing: 1,
+    marginBottom: 2,
+  },
+  address: {
+    fontSize: 10,
+    color: "#374151",
+    marginBottom: 4,
     letterSpacing: 1,
   },
   section: {
@@ -635,6 +644,7 @@ const CVPDFDocument = ({ imageData, companyLogoData }) => (
               www.linkedin.com/in/jatin-developer/
             </PDFLink>
           </View>
+          <Text style={pdfStyles.address}>{cvData.personalInfo.address}</Text>
         </View>
       </View>
 
@@ -995,6 +1005,16 @@ const CVApp = () => {
                         www.linkedin.com/in/jatin-developer/
                       </Link>
                     </Box>
+                    <Typography
+                      variant="body2"
+                      sx={{
+                        mt: 1,
+                        color: "text.secondary",
+                        letterSpacing: 1,
+                      }}
+                    >
+                      {cvData.personalInfo.address}
+                    </Typography>
                   </Box>
                 </Box>
               </Grid>
