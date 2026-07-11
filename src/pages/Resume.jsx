@@ -1,11 +1,5 @@
-import {
-  Box,
-  Button,
-} from "@mui/material";
-import {
-  Download,
-  ArrowBack,
-} from "@mui/icons-material";
+import { Box, Button } from "@mui/material";
+import { Download, ArrowBack } from "@mui/icons-material";
 import {
   Document,
   Page,
@@ -951,25 +945,25 @@ const Resume = () => {
         <Button
           startIcon={<ArrowBack />}
           onClick={() => navigate("/")}
-          variant="contained"
-          size="small"
           sx={{
-            borderRadius: 1,
-            background: "#2563eb",
-            fontSize: "12px",
+            color: "primary.main",
+            bgcolor: "transparent",
+            fontWeight: 600,
+            textTransform: "none",
+            "&:hover": { bgcolor: "transparent" },
           }}
         >
           Back
         </Button>
         <Button
-          variant="contained"
-          size="small"
           startIcon={<Download />}
           onClick={handleDownloadPDF}
           sx={{
-            borderRadius: 1,
-            background: "#2563eb",
-            fontSize: "12px",
+            color: "primary.main",
+            bgcolor: "transparent",
+            fontWeight: 600,
+            textTransform: "none",
+            "&:hover": { bgcolor: "transparent" },
           }}
         >
           Download PDF

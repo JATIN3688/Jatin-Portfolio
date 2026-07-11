@@ -11,7 +11,15 @@ export const projects = [
     duration: "2025",
     status: "work in progress",
     thumbnail: "/hrportal.png",
-    images: ["/hrportal.png", "/websitesc.png"],
+    images: [
+      "/hrportal.png",
+      "/hrportal2.png",
+      "/hr3.png",
+      "/hr4.png",
+      "/hr5.png",
+      "/hr6.png",
+      "/hr7.png",
+    ],
     technologies: [
       "React.js",
       "Material UI",
@@ -73,7 +81,14 @@ export const projects = [
     duration: "2025",
     status: "Live",
     thumbnail: "/websitesc.png",
-    images: ["/websitesc.png", "/hrportal.png"],
+    images: [
+      "/websitesc.png",
+      "/sc2.png",
+      "/sc3.png",
+      "/sc4.png",
+      "/sc5.png",
+      "/sc6.png",
+    ],
     technologies: [
       "React.js",
       "Material UI",
