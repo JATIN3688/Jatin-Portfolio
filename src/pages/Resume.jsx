@@ -139,6 +139,39 @@ const cvData = {
         "Currently enhancing new features and maintaining production deployment.",
       ],
     },
+    {
+      title: "Portfolio Website",
+      link: "https://jatin-sharma-resume.vercel.app/",
+      description:
+        "Designed and developed a personal portfolio website to showcase professional experience, projects, skills, and achievements. Built with React.js and Material UI featuring a clean, modern design with reusable components, responsive layout, and contact form with custom backend API integration for storing inquiries in a database.",
+      technologies: [
+        "React.js",
+        "Material UI",
+        "JavaScript",
+        "HTML5",
+        "CSS3",
+        "REST API",
+        "Axios",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Git",
+        "Vercel",
+      ],
+      role: "Full Stack Developer",
+      highlights: [
+        "Designed and developed complete portfolio UI using React.js and Material UI with reusable component architecture.",
+        "Built responsive layout ensuring seamless experience across desktop, tablet, and mobile devices.",
+        "Developed custom backend using Node.js and Express.js for contact form API.",
+        "Integrated MongoDB database to store and manage contact form submissions.",
+        "Implemented RESTful API endpoints for contact form data handling with proper validation.",
+        "Created modular, maintainable code structure with separation of frontend and backend.",
+        "Deployed frontend on Vercel and backend on cloud platform for production access.",
+        "Implemented form validation and error handling for robust user experience.",
+        "Added smooth animations and transitions using Framer Motion for enhanced visual appeal.",
+        "Actively learning backend development – built this project to practice full-stack skills.",
+      ],
+    },
   ],
   achievements: [
     "Built 40+ reusable React components.",
@@ -653,7 +686,7 @@ const CVPDFDocument = ({ imageData }) => (
   </Document>
 );
 
-// Browser View Styles - EXACTLY matching PDF styles
+// Browser View Styles
 const browserStyles = {
   page: {
     backgroundColor: "#ffffff",
@@ -680,9 +713,7 @@ const browserStyles = {
     border: "2px solid #2563eb",
     objectFit: "cover",
   },
-  headerText: {
-    flex: 1,
-  },
+  headerText: { flex: 1 },
   name: {
     fontSize: "18px",
     fontWeight: "bold",
@@ -711,9 +742,7 @@ const browserStyles = {
     marginBottom: "4px",
     letterSpacing: "1px",
   },
-  section: {
-    marginBottom: "12px",
-  },
+  section: { marginBottom: "12px" },
   sectionTitle: {
     letterSpacing: "1px",
     fontSize: "12px",
@@ -730,9 +759,7 @@ const browserStyles = {
     textAlign: "justify",
     marginBottom: "8px",
   },
-  experienceItem: {
-    marginBottom: "12px",
-  },
+  experienceItem: { marginBottom: "12px" },
   companyRow: {
     display: "flex",
     flexDirection: "row",
@@ -740,16 +767,8 @@ const browserStyles = {
     marginBottom: "4px",
     alignItems: "center",
   },
-  company: {
-    fontSize: "12px",
-    fontWeight: "bold",
-    letterSpacing: "1px",
-  },
-  durationText: {
-    fontSize: "8px",
-    color: "#374151",
-    letterSpacing: "1px",
-  },
+  company: { fontSize: "12px", fontWeight: "bold", letterSpacing: "1px" },
+  durationText: { fontSize: "8px", color: "#374151", letterSpacing: "1px" },
   role: {
     fontSize: "12px",
     color: "#2563eb",
@@ -792,9 +811,7 @@ const browserStyles = {
     borderRadius: "2px",
     letterSpacing: "1px",
   },
-  projectItem: {
-    marginBottom: "8px",
-  },
+  projectItem: { marginBottom: "8px" },
   projectTitle: {
     fontSize: "12px",
     fontWeight: "bold",
@@ -836,51 +853,25 @@ const browserStyles = {
     marginBottom: "6px",
     paddingLeft: "6px",
   },
-  educationItem: {
-    marginBottom: "12px",
-  },
-  degree: {
-    fontSize: "12px",
-    fontWeight: "bold",
-    marginBottom: "5px",
-  },
-  institution: {
-    fontSize: "12px",
-    lineHeight: "1.2",
-    marginBottom: "5px",
-  },
-  duration: {
-    fontSize: "10px",
-    color: "#374151",
-  },
-  certificationItem: {
-    marginBottom: "12px",
-  },
+  educationItem: { marginBottom: "12px" },
+  degree: { fontSize: "12px", fontWeight: "bold", marginBottom: "5px" },
+  institution: { fontSize: "12px", lineHeight: "1.2", marginBottom: "5px" },
+  duration: { fontSize: "10px", color: "#374151" },
+  certificationItem: { marginBottom: "12px" },
   certificationName: {
     fontSize: "12px",
     fontWeight: "bold",
     marginBottom: "4px",
   },
-  certificationIssuer: {
-    fontSize: "12px",
-    marginBottom: "4px",
-  },
+  certificationIssuer: { fontSize: "12px", marginBottom: "4px" },
   languageItem: {
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-between",
     marginBottom: "4px",
   },
-  language: {
-    letterSpacing: "2px",
-    fontSize: "9px",
-    fontWeight: "bold",
-  },
-  proficiency: {
-    letterSpacing: "2px",
-    fontSize: "8px",
-    color: "#374151",
-  },
+  language: { letterSpacing: "2px", fontSize: "9px", fontWeight: "bold" },
+  proficiency: { letterSpacing: "2px", fontSize: "8px", color: "#374151" },
   interestsContainer: {
     display: "flex",
     flexDirection: "row",
@@ -931,7 +922,6 @@ const Resume = () => {
 
   return (
     <Box sx={{ backgroundColor: "#e5e5e5", minHeight: "100vh", py: 2 }}>
-      {/* Fixed Action Buttons */}
       <Box
         sx={{
           position: "fixed",
@@ -970,7 +960,6 @@ const Resume = () => {
         </Button>
       </Box>
 
-      {/* Browser CV View - EXACTLY like PDF */}
       <Box style={browserStyles.page}>
         {/* Header Section */}
         <Box style={browserStyles.header}>
