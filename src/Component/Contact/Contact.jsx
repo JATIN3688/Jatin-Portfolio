@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import axios from "axios";
 import {
   Box,
   Container,
@@ -57,6 +58,7 @@ const contactDetails = [
 ];
 
 const Contact = () => {
+  const [loading, setLoading] = useState(false);
   const theme = useTheme();
   const [formData, setFormData] = useState({
     name: "",
@@ -92,20 +94,41 @@ const Contact = () => {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
+    console.log("Submit Clicked");
     e.preventDefault();
     const newErrors = validateForm();
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
       return;
     }
-    console.log("Form submitted:", formData);
-    setSnackbar({
-      open: true,
-      message: "Message sent successfully! I'll get back to you soon.",
-      severity: "success",
-    });
-    setFormData({ name: "", email: "", subject: "", message: "" });
+    try {
+      setLoading(true);
+      const response = await axios.post(
+        "https://jatin-portfolio-backend-mhur.onrender.com/contact",
+        formData,
+      );
+      setSnackbar({
+        open: true,
+        message: response.data.message,
+        severity: "success",
+      });
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+      console.log("data submit successfully", response.data);
+    } catch (error) {
+      setSnackbar({
+        open: true,
+        message: error.response?.data?.message || "Something went wrong",
+        severity: "error",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -377,6 +400,7 @@ const Contact = () => {
                       </Grid>
                       <Grid item xs={12}>
                         <Button
+                          disabled={loading}
                           type="submit"
                           variant="contained"
                           size="large"
@@ -396,7 +420,7 @@ const Contact = () => {
                             },
                           }}
                         >
-                          Send Message
+                          {loading ? "Sending..." : "Send Message"}
                         </Button>
                       </Grid>
                     </Grid>

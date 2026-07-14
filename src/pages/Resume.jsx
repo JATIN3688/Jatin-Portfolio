@@ -143,7 +143,7 @@ const cvData = {
       title: "Portfolio Website",
       link: "https://jatin-sharma-resume.vercel.app/",
       description:
-        "Designed and developed a personal portfolio website to showcase professional experience, projects, skills, and achievements. Built with React.js and Material UI featuring a clean, modern design with reusable components, responsive layout, and contact form with custom backend API integration for storing inquiries in a database.",
+        "Designed and developed a personal portfolio website to showcase professional experience, projects, skills, and achievements. Built with React.js and Material UI featuring a clean, modern design with reusable components, responsive layout, and Developed a secure backend-powered contact system using Node.js, Express.js, MongoDB, and REST APIs, enabling visitors to send messages directly through the portfolio website..",
       technologies: [
         "React.js",
         "Material UI",
