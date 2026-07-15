@@ -24,7 +24,7 @@ const cvData = {
     linkedin: "https://www.linkedin.com/in/jatin-developer/",
     profileImage: "/myImage2.png",
     summary:
-      "Frontend Developer with 1.8+ years of experience building scalable, responsive, and production-ready web applications using React.js, JavaScript (ES6+), Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, HR management systems, reusable component libraries, authentication flows, role-based access control, API integration, performance optimization, and responsive UI development. Currently working on live commercial products at SainiCollection, collaborating with backend developers and continuously improving application performance and user experience.",
+      "Frontend Developer with 1.8+ years of experience building scalable, responsive, and production-ready web applications using React.js, JavaScript (ES6+), Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, HR management systems, reusable component libraries, authentication flows, role-based access control, API integration, performance optimization, and responsive UI development. Currently working on live commercial products at SainiCollection, collaborating with backend developers and continuously improving application performance and user experience.Recently started learning Node.js, Express.js, and MongoDB to understand backend fundamentals and build small full-stack practice projects.",
   },
   skills: {
     frontend: [
@@ -143,7 +143,7 @@ const cvData = {
       title: "Portfolio Website",
       link: "https://jatin-sharma-resume.vercel.app/",
       description:
-        "Designed and developed a personal portfolio website to showcase professional experience, projects, skills, and achievements. Built with React.js and Material UI featuring a clean, modern design with reusable components, responsive layout, and Developed a secure backend-powered contact system using Node.js, Express.js, MongoDB, and REST APIs, enabling visitors to send messages directly through the portfolio website..",
+        "Designed and developed a personal portfolio website to showcase professional experience, projects, and skills. Built using React.js and Material UI with reusable components, responsive design, smooth animations, and REST API integration. As part of my backend learning journey, I also implemented a contact form using Node.js, Express.js, MongoDB, and REST APIs...",
       technologies: [
         "React.js",
         "Material UI",
@@ -158,18 +158,20 @@ const cvData = {
         "Git",
         "Vercel",
       ],
-      role: "Full Stack Developer",
+      role: "Frontend Developer (Backend Learning Project)",
       highlights: [
         "Designed and developed complete portfolio UI using React.js and Material UI with reusable component architecture.",
         "Built responsive layout ensuring seamless experience across desktop, tablet, and mobile devices.",
-        "Developed custom backend using Node.js and Express.js for contact form API.",
+        "Built a simple backend using Node.js and Express.js as part of backend learning..",
+        "Integrated MongoDB to store contact form submissions.",
+        "Deployed frontend on Vercel and backend on Render.",
         "Integrated MongoDB database to store and manage contact form submissions.",
         "Implemented RESTful API endpoints for contact form data handling with proper validation.",
         "Created modular, maintainable code structure with separation of frontend and backend.",
         "Deployed frontend on Vercel and backend on cloud platform for production access.",
         "Implemented form validation and error handling for robust user experience.",
         "Added smooth animations and transitions using Framer Motion for enhanced visual appeal.",
-        "Actively learning backend development – built this project to practice full-stack skills.",
+        "Currently learning backend development and built this project to understand API development, database integration, and deployment..",
       ],
     },
   ],
