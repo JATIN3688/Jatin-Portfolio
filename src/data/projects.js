@@ -126,4 +126,107 @@ export const projects = [
       "Seamless contact form integration",
     ],
   },
+  {
+    id: 3,
+
+    title: "BlinkShare",
+
+    slug: "blinkshare",
+    link: "https://blink-share-seven.vercel.app/",
+    github: "https://github.com/JATIN3688/Blink-Share",
+
+    shortDescription:
+      "Fast and secure file-sharing platform for uploading and sharing large files without user registration.",
+
+    fullDescription:
+      "Designed and developed BlinkShare, a no-login file-sharing platform inspired by Quick Share and AirDrop. Users can upload images, videos, PDFs, ZIP files, and documents, after which the platform generates a unique download link and QR code for easy sharing. The application uses a React frontend with a Node.js and Express backend, MongoDB for file metadata, and Backblaze B2 for cloud file storage.",
+
+    role: "Full Stack Developer",
+
+    duration: "2026",
+
+    status: "Live",
+
+    thumbnail: "/blinkshare.png",
+
+    images: [
+      "/blinkshare1.png",
+      "/blinkshare2.png",
+      "/blinkshare3.png",
+      "/blinkshare4.png",
+    ],
+
+    technologies: [
+      "React.js",
+      "TailWind CSS",
+      "JavaScript",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Backblaze B2",
+      "AWS SDK",
+      "REST API",
+      "Axios",
+      "Multer",
+      "Busboy",
+      "QRCode",
+      "UUID",
+    ],
+
+    features: [
+      "No-login file sharing",
+      "Large file upload support",
+      "Drag and drop file upload",
+      "Upload progress tracking",
+      "Unique download link generation",
+      "QR code generation",
+      "File preview",
+      "Direct file download",
+      "Cloud file storage",
+      "MongoDB metadata storage",
+      "Support for images, videos, PDFs, ZIP and documents",
+    ],
+
+    highlights: [
+      "Built the frontend using React.js and Material UI",
+      "Developed REST APIs using Node.js and Express.js",
+      "Implemented file upload handling using Multer and Busboy",
+      "Integrated Backblaze B2 for cloud file storage",
+      "Used AWS SDK for S3-compatible storage operations",
+      "Implemented MongoDB with Mongoose for file metadata",
+      "Generated unique download links using UUID",
+      "Implemented QR code generation for file sharing",
+      "Added upload progress tracking with Axios",
+      "Built file preview and download functionality",
+      "Designed a responsive interface for different screen sizes",
+    ],
+
+    challenges: [
+      {
+        challenge: "Handling large file uploads efficiently",
+        solution:
+          "Implemented a backend upload pipeline using Express.js, file upload middleware, and Backblaze B2 cloud storage.",
+      },
+
+      {
+        challenge: "Tracking upload progress on the frontend",
+        solution:
+          "Implemented Axios upload progress handling to provide users with real-time upload progress feedback.",
+      },
+
+      {
+        challenge: "Managing file metadata separately from cloud storage",
+        solution:
+          "Stored file metadata and unique identifiers in MongoDB while keeping the actual files in Backblaze B2.",
+      },
+    ],
+
+    results: [
+      "Successfully implemented a no-login file-sharing workflow",
+      "Cloud-based file storage using Backblaze B2",
+      "Unique download links and QR codes for easy file sharing",
+      "Responsive file upload and download experience",
+    ],
+  },
 ];

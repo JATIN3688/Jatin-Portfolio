@@ -106,6 +106,7 @@ const Contact = () => {
       setLoading(true);
       const response = await axios.post(
         "https://jatin-portfolio-backend-mhur.onrender.com/contact",
+        // "http://localhost:5000/contact",
         formData,
       );
       setSnackbar({

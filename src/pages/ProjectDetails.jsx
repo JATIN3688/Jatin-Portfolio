@@ -95,6 +95,7 @@ const ProjectDetails = () => {
 
   const isHRPortal = project.slug === "hr-management-portal";
   const isSainiCollection = project.slug === "sainicollection";
+  const isBlinkShare = project.slug === "blinkshare";
 
   const sliderImages =
     project.images && project.images.length > 0
@@ -204,7 +205,6 @@ const ProjectDetails = () => {
     "Clean and maintainable code structure",
     "Deployed on production server",
   ];
-
 
   const scChallenges = [
     {
@@ -356,40 +356,71 @@ const ProjectDetails = () => {
               color="text.secondary"
               sx={{ lineHeight: 1.8, textAlign: "center" }}
             >
-              🏢 <strong>SainiCollection Company Project</strong> — I developed
-              this project while working as a{" "}
-              <strong>Frontend Developer at SainiCollection</strong>.
-              {isHRPortal
-                ? " This is an internal enterprise application currently under active development. The HR Portal is being built to manage company employees, attendance, payroll, and organizational workflows."
-                : " This is the official company website that has been successfully completed and deployed to production. It serves as the digital face of SainiCollection showcasing their products and services."}
               {isHRPortal && (
-                <Box
-                  component="span"
-                  sx={{
-                    display: "block",
-                    mt: 1,
-                    color: "#f59e0b",
-                    fontWeight: 600,
-                  }}
-                >
-                  🚧 Status: Work in Progress — Currently enhancing features and
-                  maintaining development.
-                </Box>
+                <>
+                  🏢 <strong>SainiCollection Company Project</strong> — I
+                  developed this project while working as a{" "}
+                  <strong>Frontend Developer at SainiCollection</strong>. This
+                  is an internal enterprise application currently under active
+                  development. The HR Portal is being built to manage company
+                  employees, attendance, payroll, and organizational workflows.
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "block",
+                      mt: 1,
+                      color: "#f59e0b",
+                      fontWeight: 600,
+                    }}
+                  >
+                    🚧 Status: Work in Progress — Currently enhancing features
+                    and maintaining development.
+                  </Box>
+                </>
               )}
               {isSainiCollection && (
-                <Box
-                  component="span"
-                  sx={{
-                    display: "block",
-                    mt: 1,
-                    color: "#10b981",
-                    fontWeight: 600,
-                  }}
-                >
-                  ✅ Status: Live & Deployed — Website is live and serving
-                  customers.
-                </Box>
+                <>
+                  🏢 <strong>SainiCollection Company Project</strong> — I
+                  developed this project while working as a{" "}
+                  <strong>Frontend Developer at SainiCollection</strong>. This
+                  is the official company website that has been successfully
+                  completed and deployed to production. It serves as the digital
+                  face of SainiCollection, showcasing their products and
+                  services.
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "block",
+                      mt: 1,
+                      color: "#10b981",
+                      fontWeight: 600,
+                    }}
+                  >
+                    ✅ Status: Live & Deployed — Website is live and serving
+                    customers.
+                  </Box>
+                </>
               )}
+              {isBlinkShare && (
+                <>
+                  🚀 <strong>Personal Project</strong> — BlinkShare is an
+                  independently developed full-stack file-sharing platform built
+                  to make sharing large files fast, simple, and accessible
+                  without requiring user registration.
+                  <Box
+                    component="span"
+                    sx={{
+                      display: "block",
+                      mt: 1,
+                      color: "#10b981",
+                      fontWeight: 600,
+                    }}
+                  >
+                    ✅ Status: Live & Deployed — BlinkShare is live and
+                    available for users.
+                  </Box>
+                </>
+              )}{" "}
             </Typography>
           </Card>
         </motion.div>
@@ -1177,22 +1208,25 @@ const ProjectDetails = () => {
                 🚧 In Development
               </Button>
             )}
-            <Button
-              variant="outlined"
-              size="large"
-              startIcon={<PiGithubLogoFill />}
-              disabled
-              sx={{
-                px: 4,
-                py: 1.5,
-                borderRadius: 2,
-                bgcolor: "#94a3b8",
-                fontWeight: 600,
-                textTransform: "none",
-              }}
-            >
-              GitHub
-            </Button>
+            {project.github && (
+              <Button
+                variant="outlined"
+                size="large"
+                startIcon={<PiGithubLogoFill />}
+                href={project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                sx={{
+                  px: 4,
+                  py: 1.5,
+                  borderRadius: 2,
+                  fontWeight: 600,
+                  textTransform: "none",
+                }}
+              >
+                GitHub
+              </Button>
+            )}
             {nextProject && (
               <Button
                 variant="text"

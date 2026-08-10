@@ -72,7 +72,12 @@ const AnimatedText = ({ text, color = "#2563eb" }) => (
 const techStack = [
   { name: "React.js", color: "#61DAFB" },
   { name: "JavaScript", color: "#F7DF1E" },
+  { name: "Node.js", color: "#68A063" },
   { name: "Material UI", color: "#007FFF" },
+  { name: "TailWind", color: "#afa89c" },
+  { name: "MongoDB", color: "#47A248" },
+  { name: "Express.js", color: "#9CA3AF" },
+  { name: "MongoDB", color: "#47A248" },
   { name: "REST APIs", color: "#10B981" },
   { name: "Axios", color: "#F97316" },
   { name: "Responsive Design", color: "#8B5CF6" },
