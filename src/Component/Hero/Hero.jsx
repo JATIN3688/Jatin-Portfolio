@@ -72,15 +72,16 @@ const AnimatedText = ({ text, color = "#2563eb" }) => (
 const techStack = [
   { name: "React.js", color: "#61DAFB" },
   { name: "JavaScript", color: "#F7DF1E" },
-  { name: "Node.js", color: "#68A063" },
+  { name: "Tailwind CSS", color: "#06B6D4" },
   { name: "Material UI", color: "#007FFF" },
-  { name: "TailWind", color: "#afa89c" },
-  { name: "MongoDB", color: "#47A248" },
+  { name: "HTML5", color: "#E34F26" },
+  { name: "CSS3", color: "#1572B6" },
+  { name: "REST APIs", color: "#10B981" },
+  { name: "Axios", color: "#5A29E4" },
+  // Backend — Learning / Basic
+  { name: "Node.js", color: "#68A063" },
   { name: "Express.js", color: "#9CA3AF" },
   { name: "MongoDB", color: "#47A248" },
-  { name: "REST APIs", color: "#10B981" },
-  { name: "Axios", color: "#F97316" },
-  { name: "Responsive Design", color: "#8B5CF6" },
 ];
 
 const stats = [
@@ -740,13 +741,16 @@ const Hero = ({ mode, toggleColorMode }) => {
                           mb: 2,
                         }}
                       >
-                        I am a Frontend Developer with{" "}
-                        <strong>1.8+ years</strong> of professional experience
-                        currently working at <strong>SainiCollection</strong>. I
-                        specialize in building scalable React applications,
-                        responsive interfaces, reusable components,
-                        authentication systems, REST API integrations, and
-                        enterprise dashboards.
+                        I am a Frontend Developer with 1.7+ years of
+                        professional experience currently working at
+                        SainiCollection. I specialize in building scalable React
+                        applications, responsive interfaces, reusable
+                        components, authentication systems, REST API
+                        integrations, and enterprise dashboards. Currently
+                        working on production applications including an HR
+                        Management Portal and the SainiCollection website, with
+                        a focus on reusable components, responsive UI, API
+                        integration, and frontend performance.
                       </Typography>
                       <Typography
                         sx={{
@@ -785,7 +789,7 @@ const Hero = ({ mode, toggleColorMode }) => {
                   mb: 2,
                 }}
               >
-                I am a Frontend Developer with <strong>1.8+ years</strong> of
+                I am a Frontend Developer with <strong>1.7+ years</strong> of
                 professional experience currently working at{" "}
                 <strong>SainiCollection</strong>.
               </Typography>

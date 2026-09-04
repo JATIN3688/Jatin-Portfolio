@@ -2,7 +2,7 @@ export const achievements = [
   {
     id: 1,
     title: "Years of Experience",
-    value: "1.8+",
+    value: "1+",
     icon: "💼",
     description: "Professional frontend development experience",
   },
@@ -29,10 +29,10 @@ export const achievements = [
   },
   {
     id: 5,
-    title: "Bug Reduction",
-    value: "25%",
+    title: "Reusable",
+    value: "100%",
     icon: "🐛",
-    description: "Decrease in front-end bugs",
+    description: "Maintainable React component design",
   },
   {
     id: 6,
@@ -63,8 +63,8 @@ export const keyAchievements = [
   {
     title: "Performance & Quality",
     items: [
-      "Reduced front-end bugs by 25% through reusable component architecture and code reviews",
-      "Achieved 100% responsive UI across desktop, tablet, and mobile devices",
+      "Improved frontend stability through reusable component architecture and code reviews.",
+      "Developed responsive interfaces across desktop, tablet, and mobile devices.",
       "Optimized application performance using memoization and efficient state management",
     ],
   },

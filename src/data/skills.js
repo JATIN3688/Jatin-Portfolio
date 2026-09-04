@@ -113,10 +113,6 @@ export const skills = {
         name: "Chrome DevTools",
         icon: <SiJavascript style={{ color: "#F7DF1E" }} />,
       },
-      {
-        name: "Postman",
-        icon: <SiPostman style={{ color: "#FF6C37" }} />,
-      },
     ],
   },
 
@@ -158,14 +154,6 @@ export const skills = {
         name: "Backblaze B2",
         icon: <SiBackblaze style={{ color: "#E21E29" }} />,
       },
-      {
-        name: "AWS SDK",
-        icon: <TbCloud style={{ color: "#FF9900" }} />,
-      },
-      {
-        name: "S3-Compatible Storage",
-        icon: <TbCloud style={{ color: "#FF9900" }} />,
-      },
     ],
   },
 
@@ -175,10 +163,6 @@ export const skills = {
     skills: [
       {
         name: "Multer",
-        icon: <SiNodedotjs style={{ color: "#339933" }} />,
-      },
-      {
-        name: "Busboy",
         icon: <SiNodedotjs style={{ color: "#339933" }} />,
       },
       {
@@ -199,10 +183,6 @@ export const skills = {
       {
         name: "Vercel",
         icon: <SiVercel style={{ color: "#000000" }} />,
-      },
-      {
-        name: "Netlify",
-        icon: <SiNetlify style={{ color: "#00C7B7" }} />,
       },
       {
         name: "Cloudflare",

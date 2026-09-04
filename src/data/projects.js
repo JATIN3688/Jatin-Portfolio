@@ -74,9 +74,9 @@ export const projects = [
     slug: "sainicollection",
     link: "https://sainicollection.com",
     shortDescription:
-      "Modern, responsive single-page website for a live commercial e-commerce platform.",
+      "Modern, responsive single-page website for sainiCollection IT Solutions",
     fullDescription:
-      "Designed and developed a modern, responsive single-page website for SainiCollection, a live commercial e-commerce platform. Created the complete user interface with engaging animations, seamless navigation, and mobile-first responsive design. Implemented contact form with backend API integration for customer inquiries and lead generation.",
+      "Designed and developed a modern, responsive single-page website for SainiCollection IT Solutions. Created the complete user interface with engaging animations, seamless navigation, and mobile-first responsive design. Implemented contact form with backend API integration for customer inquiries and lead generation.",
     role: "Frontend Developer",
     duration: "2025",
     status: "Live",
@@ -165,11 +165,9 @@ export const projects = [
       "MongoDB",
       "Mongoose",
       "Backblaze B2",
-      "AWS SDK",
       "REST API",
       "Axios",
       "Multer",
-      "Busboy",
       "QRCode",
       "UUID",
     ],

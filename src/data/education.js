@@ -3,7 +3,7 @@ export const education = [
     id: 4,
     degree: "MBA in IT",
     institution: "Subharti University, Meerut, Uttar Pradesh",
-    duration: "2024 - Present",
+    duration: "2025 - Present",
     type: "Post Graduate",
   },
   {

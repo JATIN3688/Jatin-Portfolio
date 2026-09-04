@@ -9,12 +9,12 @@ export const personalInfo = {
   github: "https://github.com/jatin-developer",
   profileImage: "/myImage2.png",
   summary:
-    "Frontend Developer with 1.8+ years of experience building scalable, responsive, and production-ready web applications using React.js, JavaScript (ES6+), Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, HR management systems, reusable component libraries, authentication flows, role-based access control, API integration, performance optimization, and responsive UI development.",
+    "Frontend Developer with 1.7+ years of experience building scalable, responsive, and production-ready web applications using React.js, JavaScript (ES6+), Material UI, HTML5, and CSS3. Experienced in developing reusable React components, enterprise dashboards, authentication flows, role-based access control, REST API integrations, and responsive user interfaces.",
   currentCompany: "SainiCollection",
   currentRole: "Frontend Developer",
-  experienceYears: "1.8+",
+  experienceYears: "1.7+",
   stats: [
-    { label: "Years Experience", value: "1.8+" },
+    { label: "Years Experience", value: "1.7+" },
     { label: "Production Projects", value: "2" },
     { label: "REST APIs Integrated", value: "40+" },
     { label: "Reusable Components", value: "40+" },

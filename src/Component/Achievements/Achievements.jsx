@@ -276,45 +276,6 @@ const Achievements = () => {
             })}
           </Grid>
         </motion.div>
-
-        {/* Bottom Summary */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-        >
-          <Card
-            sx={{
-              mt: 3,
-              background:
-                theme.palette.mode === "light"
-                  ? "rgba(37, 99, 235, 0.03)"
-                  : "rgba(37, 99, 235, 0.06)",
-              border: "1px solid",
-              borderColor: "divider",
-              borderRadius: 2,
-              boxShadow: "none",
-            }}
-          >
-            <CardContent sx={{ p: 3, textAlign: "center" }}>
-              <Typography
-                variant="body2"
-                color="text.secondary"
-                sx={{ fontSize: "0.85rem", lineHeight: 1.7 }}
-              >
-                <Box component="span" sx={{ mr: 1 }}>
-                  🎯
-                </Box>
-                <strong>Impact Summary:</strong> Delivered 2 production-grade
-                React applications, built 40+ reusable components, integrated
-                40+ REST APIs, achieved 25% bug reduction through clean
-                architecture, and maintained 100% responsive design across all
-                projects.
-              </Typography>
-            </CardContent>
-          </Card>
-        </motion.div>
       </Container>
     </Box>
   );
