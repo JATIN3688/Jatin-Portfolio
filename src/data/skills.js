@@ -7,9 +7,7 @@ import {
   SiRedux,
   SiGit,
   SiGithub,
-  SiPostman,
   SiVercel,
-  SiNetlify,
   SiCloudflare,
   SiFigma,
   SiAxios,
@@ -21,7 +19,7 @@ import {
 } from "react-icons/si";
 
 import { VscVscode } from "react-icons/vsc";
-import { TbApi, TbDeviceMobile, TbCloud } from "react-icons/tb";
+import { TbApi, TbDeviceMobile} from "react-icons/tb";
 
 export const skills = {
   frontend: {
