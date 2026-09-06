@@ -3,7 +3,7 @@ export const personalInfo = {
   jobTitle:
     "Frontend Developer | React.js | JavaScript | Material UI | REST APIs",
   email: "jatin200336@gmail.com",
-  address: "Sec 12 A, Gurugram, Haryana",
+  address: " Gurugram, Haryana",
   phone: "+91 8860133659",
   linkedin: "https://www.linkedin.com/in/jatin-developer/",
   github: "https://github.com/jatin-developer",
