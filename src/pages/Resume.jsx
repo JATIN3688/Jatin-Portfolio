@@ -19,7 +19,7 @@ const cvData = {
     jobTitle:
       "Frontend Developer | React.js | JavaScript | Tailwind CSS | Material UI",
     email: "jatin200336@gmail.com",
-    address: "Sec 12 A, Gurugram, Haryana",
+    address: " Gurugram, Haryana",
     phone: "+91 8860133659",
     linkedin: "https://www.linkedin.com/in/jatin-developer/",
     profileImage: "/myImage2.png",
