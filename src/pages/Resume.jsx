@@ -82,7 +82,7 @@ const cvData = {
       title: "SainiCollection Website",
       link: "https://sainicollection.com",
       description:
-        "Designed and developed a modern, responsive single-page website for SainiCollection, a live commercial e-commerce platform. Created the complete user interface with engaging animations, seamless navigation, and mobile-first responsive design. Implemented contact form with backend API integration for customer inquiries and lead generation.",
+        "Designed and developed a modern, responsive single-page website for SainiCollection, Created the complete user interface with engaging animations, seamless navigation, and mobile-first responsive design. Implemented contact form with backend API integration for customer inquiries and lead generation.",
       technologies: [
         "React.js",
         "JavaScript",
