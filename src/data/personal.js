@@ -6,8 +6,8 @@ export const personalInfo = {
   address: " Gurugram, Haryana",
   phone: "+91 8860133659",
   linkedin: "https://www.linkedin.com/in/jatin-developer/",
-  github: "https://github.com/jatin-developer",
-  profileImage: "/myImage2.png",
+  github: "https://github.com/JATIN3688",
+  profileImage: "/myImage2_compressed.jpg",
   summary:
     "Frontend Developer with 1.7+ years of experience building scalable, responsive, and production-ready web applications using React.js, JavaScript (ES6+), Material UI, HTML5, and CSS3. Experienced in developing reusable React components, enterprise dashboards, authentication flows, role-based access control, REST API integrations, and responsive user interfaces.",
   currentCompany: "SainiCollection",

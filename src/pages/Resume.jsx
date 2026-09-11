@@ -22,7 +22,7 @@ const cvData = {
     address: " Gurugram, Haryana",
     phone: "+91 8860133659",
     linkedin: "https://www.linkedin.com/in/jatin-developer/",
-    profileImage: "/myImage2.png",
+    profileImage: "/myImage2_compressed.jpg",
     summary:
       "Frontend Developer with 1.7+ years of experience building responsive, production-ready web applications using React.js, JavaScript, Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, reusable components, authentication flows, role-based access control, REST API integrations, and responsive user interfaces. Currently working on live commercial products and collaborating with backend developers to deliver scalable frontend solutions.",
   },
@@ -916,7 +916,8 @@ const Resume = () => {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${cvData.personalInfo.name.replace(/\s+/g, "_")}_CV.pdf`;
+      // link.download = `${cvData.personalInfo.name.replace(/\s+/g, "_")}_CV.pdf`;
+      link.download = "Jatin-Sharma-Frontend-Developer-CV.pdf";
       link.click();
       URL.revokeObjectURL(url);
     } catch (error) {
@@ -925,7 +926,8 @@ const Resume = () => {
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${cvData.personalInfo.name.replace(/\s+/g, "_")}_CV.pdf`;
+      // link.download = `${cvData.personalInfo.name.replace(/\s+/g, "_")}_CV.pdf`;
+      link.download = "Jatin-Sharma-Frontend-Developer-CV.pdf";
       link.click();
       URL.revokeObjectURL(url);
     }
