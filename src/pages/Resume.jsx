@@ -17,14 +17,14 @@ const cvData = {
   personalInfo: {
     name: "Jatin Sharma",
     jobTitle:
-      "Frontend Developer | React.js | JavaScript | Tailwind CSS | Material UI",
+      "Frontend Developer | React.js  | Next.js | JavaScript | Tailwind CSS ",
     email: "jatin200336@gmail.com",
     address: " Gurugram, Haryana",
     phone: "+91 8860133659",
     linkedin: "https://www.linkedin.com/in/jatin-developer/",
     profileImage: "/myImage2_compressed.jpg",
     summary:
-      "Frontend Developer with 1.7+ years of experience building responsive, production-ready web applications using React.js, JavaScript, Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, reusable components, authentication flows, role-based access control, REST API integrations, and responsive user interfaces. Currently working on live commercial products and collaborating with backend developers to deliver scalable frontend solutions.",
+      "Frontend Developer with 1.7+ years of experience building responsive, production-ready web applications using React.js,Next.js, JavaScript, Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, reusable components, authentication flows, role-based access control, REST API integrations, and responsive user interfaces. Currently working on live commercial products and collaborating with backend developers to deliver scalable frontend solutions.",
   },
   skills: {
     frontend: [
@@ -32,17 +32,16 @@ const cvData = {
       "CSS3",
       "JavaScript (ES6+)",
       "React.js",
+      "Next.js",
       "Tailwind CSS",
       "Material UI",
       "Responsive Design",
     ],
     backend: ["Node.js", "Express.js"],
-    cms: ["WordPress", "Elementor"],
-    cloudStorage: ["Backblaze B2"],
-    fileHandling: ["Multer", "QR Code", "UUID"],
-    api: ["REST APIs", "Axios", "Fetch API"],
+    cms: [" Strapi,  WordPress", "Elementor"],
+    api: ["REST APIs", "Axios"],
     stateManagement: ["Context API", "Redux Toolkit"],
-    tools: ["Git", "GitHub", "VS Code", "Figma", "Chrome DevTools", "Postman"],
+    tools: ["GitHub", "VS Code", "Figma", "Chrome DevTools"],
     deployment: ["Vercel", "Cloudflare"],
   },
   experience: [
@@ -54,15 +53,10 @@ const cvData = {
       work: [
         "Created and delivered production-ready React applications from Figma/UI designs while ensuring cross-browser compatibility and mobile responsiveness.",
         "Built reusable React components using Material UI to improve code reusability and maintainability.",
-        "Integrated REST APIs with React applications using Axios and Fetch API.",
+        "Integrated REST APIs with React applications using Axios.",
         "Implemented authentication flows including login, signup, forgot password, and OTP verification.",
-        "Implemented role-based access control (RBAC) for Admin, Employee, and Manager roles.",
         "Developed dynamic forms with client-side validation.",
         "Optimized rendering performance using memoization and efficient state management.",
-        "Resolved cross-browser compatibility issues across modern browsers.",
-        "Improved responsive behavior across desktop, tablet, and mobile devices.",
-        "Collaborated with backend developers to integrate and consume REST APIs in React applications.",
-        "Used Git & GitHub for version control and collaborative development.",
         "Participated in bug fixing, feature enhancements and deployment support.",
         "Currently contributing to ongoing feature development and UI improvements of live production projects.",
       ],
@@ -78,30 +72,6 @@ const cvData = {
     },
   ],
   projects: [
-    {
-      title: "SainiCollection Website",
-      link: "https://sainicollection.com",
-      description:
-        "Designed and developed a modern, responsive single-page website for SainiCollection, Created the complete user interface with engaging animations, seamless navigation, and mobile-first responsive design. Implemented contact form with backend API integration for customer inquiries and lead generation.",
-      technologies: [
-        "React.js",
-        "JavaScript",
-        "Material UI",
-        "HTML5",
-        "CSS3",
-        "REST APIs",
-        "Axios",
-        "Git",
-      ],
-      role: "Frontend Developer",
-      highlights: [
-        "Designed and developed the complete UI from Figma designs using React.js and Material UI.",
-        "Built a fully responsive single-page application with smooth animations and mobile-first layouts.",
-        "Integrated the contact form with backend APIs using Axios for customer inquiries.",
-        "Maintained reusable component architecture and optimized frontend performance.",
-        "Ensured cross-browser compatibility across desktop, tablet, and mobile devices.",
-      ],
-    },
     {
       title: "HR Management Portal",
       description:
@@ -121,8 +91,6 @@ const cvData = {
         "Implemented authentication flows including login, signup, forgot password, and OTP verification.",
         "Developed role-based access control (RBAC) for Admin, Employee, and Manager users.",
         "Built responsive Admin and Employee dashboards with modules for employee management, attendance, leave, payroll, and task management.",
-        "Implemented CRUD operations for employee records, departments, designations, leave requests, attendance, and payroll data.",
-        "Built reusable React components and responsive layouts using Material UI for consistent user experience across devices.",
       ],
     },
     {
@@ -144,16 +112,11 @@ const cvData = {
         "MongoDB",
       ],
       role: "Full Stack Developer (Backend Learning Project)",
-      highlights: [
-        "Developed responsive React components to showcase projects, skills, and professional experience.",
-        "Built reusable UI sections with Material UI and responsive layouts for desktop, tablet, and mobile devices.",
-        "Implemented smooth navigation and integrated the contact form with backend APIs using Axios.",
-        "Optimized the website for usability, responsiveness, and cross-browser compatibility.",
-      ],
     },
     {
       title: "BlinkShare - Large File Sharing Platform",
       link: "https://blink-share-seven.vercel.app/",
+      role: "Full Stack Developer (Backend Learning Project)",
       description:
         "Developed a full-stack file sharing application using React.js, Tailwind CSS, Node.js, Express.js, and MongoDB. Implemented multi-file uploads, temporary file handling, QR-based sharing, download links, and automatic file expiry with Backblaze B2 cloud storage.",
       technologies: [
@@ -169,34 +132,19 @@ const cvData = {
         "UUID",
         "QR Code",
       ],
-      role: "Full Stack Developer",
       highlights: [
         "Implemented multi-file uploads supporting up to 6 files with a combined 150 MB upload limit.",
         "Implemented file upload handling using Multer with temporary disk storage and configured upload limits.",
         "Integrated Backblaze B2 cloud storage for uploading, storing, and deleting shared files.",
-        "Stored file metadata and expiry information in MongoDB using Mongoose.",
         "Generated QR codes and unique file identifiers using QR Code and UUID for file sharing and download management.",
-        "Built a responsive React and Tailwind CSS interface with drag-and-drop uploads, upload progress, file previews, and sharing actions.",
       ],
     },
   ],
   achievements: [
     "Built 40+ reusable React components for scalable frontend applications.",
-    "Improved frontend stability by adopting reusable components and consistent UI patterns.",
     "Integrated 40+ REST APIs in an enterprise HR Management Portal.",
-    "Implemented authentication and OTP verification flows across production applications.",
   ],
   education: [
-    {
-      institution: "Santoshi High School Gurgaon Haryana",
-      degree: "10th",
-      duration: "2019",
-    },
-    {
-      institution: "Govt Sr. Secondary School Gurgaon Haryana",
-      degree: "11th - 12th",
-      duration: "2021",
-    },
     {
       degree: "B.A Pass",
       institution: "Maharaja Agrasen Himalayan Garhwal University",
@@ -216,15 +164,10 @@ const cvData = {
       link: "https://www.freecodecamp.org/certification/fcc-d65d8880-3e86-46d8-9aff-cba3843de38e/responsive-web-design",
     },
   ],
-  languages: [
-    { language: "Hindi", proficiency: "Native" },
-    { language: "English", proficiency: "Professional Working Proficiency" },
-  ],
   // ADDED: interests array
   interests: [
     "Web Development",
     "Learning New Technologies",
-    "UI/UX Design",
     "gym & Fitness",
     "yoga & meditation",
   ],
@@ -522,7 +465,7 @@ const CVPDFDocument = ({ imageData }) => (
             <Text>{cvData.personalInfo.phone}</Text>
             <Text>•</Text>
             <PDFLink src={cvData.personalInfo.linkedin} style={pdfStyles.link}>
-              LinkedIn
+              {cvData.personalInfo.linkedin}
             </PDFLink>
           </View>
           <Text style={pdfStyles.address}>{cvData.personalInfo.address}</Text>
@@ -570,19 +513,6 @@ const CVPDFDocument = ({ imageData }) => (
           </View>
         ))}
       </View>
-
-      {/* Education */}
-      <View style={pdfStyles.section}>
-        <Text style={pdfStyles.sectionTitle}>Education</Text>
-        {cvData.education.map((edu, index) => (
-          <View key={index} style={pdfStyles.educationItem}>
-            <Text style={pdfStyles.degree}>{edu.degree}</Text>
-            <Text style={pdfStyles.institution}>{edu.institution}</Text>
-            <Text style={pdfStyles.duration}>{edu.duration}</Text>
-          </View>
-        ))}
-      </View>
-
       {/* Technical Skills */}
       <View style={pdfStyles.section}>
         <Text style={pdfStyles.sectionTitle}>Technical Skills</Text>
@@ -604,6 +534,17 @@ const CVPDFDocument = ({ imageData }) => (
                 </Text>
               ))}
             </View>
+          </View>
+        ))}
+      </View>
+      {/* Education */}
+      <View style={pdfStyles.section}>
+        <Text style={pdfStyles.sectionTitle}>Education</Text>
+        {cvData.education.map((edu, index) => (
+          <View key={index} style={pdfStyles.educationItem}>
+            <Text style={pdfStyles.degree}>{edu.degree}</Text>
+            <Text style={pdfStyles.institution}>{edu.institution}</Text>
+            <Text style={pdfStyles.duration}>{edu.duration}</Text>
           </View>
         ))}
       </View>
@@ -632,7 +573,7 @@ const CVPDFDocument = ({ imageData }) => (
                 </Text>
               ))}
             </View>
-            {project.highlights.slice(0, 8).map((highlight, idx) => (
+            {(project.highlights || []).slice(0, 8).map((highlight, idx) => (
               <Text key={idx} style={pdfStyles.projectHighlight}>
                 • {highlight}
               </Text>
@@ -663,24 +604,13 @@ const CVPDFDocument = ({ imageData }) => (
               </Text>
               {cert.link && (
                 <PDFLink src={cert.link} style={pdfStyles.link}>
-                  View Certificate
+                  {cert.link}
                 </PDFLink>
               )}
             </View>
           ))}
         </View>
       )}
-
-      {/* Languages */}
-      <View style={pdfStyles.section}>
-        <Text style={pdfStyles.sectionTitle}>Languages</Text>
-        {cvData.languages.map((lang, index) => (
-          <View key={index} style={pdfStyles.languageItem}>
-            <Text style={pdfStyles.language}>{lang.language}</Text>
-            <Text style={pdfStyles.proficiency}>({lang.proficiency})</Text>
-          </View>
-        ))}
-      </View>
 
       {/* Interests */}
       <View style={pdfStyles.section}>
@@ -997,7 +927,7 @@ const Resume = () => {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                LinkedIn
+                {cvData.personalInfo.linkedin}
               </a>
             </Box>
             <div style={browserStyles.address}>
@@ -1051,18 +981,6 @@ const Resume = () => {
                   )}
                 </div>
               ))}
-            </Box>
-          ))}
-        </Box>
-
-        {/* Education */}
-        <Box style={browserStyles.section}>
-          <div style={browserStyles.sectionTitle}>Education</div>
-          {cvData.education.map((edu, index) => (
-            <Box key={index} style={browserStyles.educationItem}>
-              <div style={browserStyles.degree}>{edu.degree}</div>
-              <div style={browserStyles.institution}>{edu.institution}</div>
-              <div style={browserStyles.duration}>{edu.duration}</div>
             </Box>
           ))}
         </Box>
@@ -1121,11 +1039,23 @@ const Resume = () => {
                   </span>
                 ))}
               </div>
-              {project.highlights.slice(0, 8).map((highlight, idx) => (
+              {(project.highlights || []).slice(0, 8).map((highlight, idx) => (
                 <div key={idx} style={browserStyles.projectHighlight}>
                   • {highlight}
                 </div>
               ))}
+            </Box>
+          ))}
+        </Box>
+
+        {/* Education */}
+        <Box style={browserStyles.section}>
+          <div style={browserStyles.sectionTitle}>Education</div>
+          {cvData.education.map((edu, index) => (
+            <Box key={index} style={browserStyles.educationItem}>
+              <div style={browserStyles.degree}>{edu.degree}</div>
+              <div style={browserStyles.institution}>{edu.institution}</div>
+              <div style={browserStyles.duration}>{edu.duration}</div>
             </Box>
           ))}
         </Box>
@@ -1157,27 +1087,13 @@ const Resume = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    View Certificate
+                    {cert.link}
                   </a>
                 )}
               </Box>
             ))}
           </Box>
         )}
-
-        {/* Languages */}
-        <Box style={browserStyles.section}>
-          <div style={browserStyles.sectionTitle}>Languages</div>
-          {cvData.languages.map((lang, index) => (
-            <Box key={index} style={browserStyles.languageItem}>
-              <span style={browserStyles.language}>{lang.language}</span>
-              <span style={browserStyles.proficiency}>
-                ({lang.proficiency})
-              </span>
-            </Box>
-          ))}
-        </Box>
-
         {/* Interests */}
         <Box style={browserStyles.section}>
           <div style={browserStyles.sectionTitle}>Interests</div>
