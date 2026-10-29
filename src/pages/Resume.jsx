@@ -1,4 +1,4 @@
-import { Box, Button } from "@mui/material";
+import { Box, Button, ToggleButton, ToggleButtonGroup } from "@mui/material";
 import { Download, ArrowBack } from "@mui/icons-material";
 import {
   Document,
@@ -10,170 +10,332 @@ import {
   Image,
   Link as PDFLink,
 } from "@react-pdf/renderer";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-// Demo data for the CV
-const cvData = {
-  personalInfo: {
-    name: "Jatin Sharma",
-    jobTitle:
-      "Frontend Developer | React.js  | Next.js | JavaScript | Tailwind CSS ",
-    email: "jatin200336@gmail.com",
-    address: " Gurugram, Haryana",
-    phone: "+91 8860133659",
-    linkedin: "https://www.linkedin.com/in/jatin-developer/",
-    profileImage: "/myImage2_compressed.jpg",
-    summary:
-      "Frontend Developer with 1.7+ years of experience building responsive, production-ready web applications using React.js,Next.js, JavaScript, Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, reusable components, authentication flows, role-based access control, REST API integrations, and responsive user interfaces. Currently working on live commercial products and collaborating with backend developers to deliver scalable frontend solutions.",
-  },
-  skills: {
-    frontend: [
-      "HTML5",
-      "CSS3",
-      "JavaScript (ES6+)",
-      "React.js",
-      "Next.js",
-      "Tailwind CSS",
-      "Material UI",
-      "Responsive Design",
-    ],
-    backend: ["Node.js", "Express.js"],
-    cms: [" Strapi,  WordPress", "Elementor"],
-    api: ["REST APIs", "Axios"],
-    stateManagement: ["Context API", "Redux Toolkit"],
-    tools: ["GitHub", "VS Code", "Figma", "Chrome DevTools"],
-    deployment: ["Vercel", "Cloudflare"],
-  },
-  experience: [
-    {
-      company: "SainiCollection",
-      companyLink: "https://sainicollection.com",
-      role: "Frontend Developer",
-      duration: "Feb 2025 - Present",
-      work: [
-        "Created and delivered production-ready React applications from Figma/UI designs while ensuring cross-browser compatibility and mobile responsiveness.",
-        "Built reusable React components using Material UI to improve code reusability and maintainability.",
-        "Integrated REST APIs with React applications using Axios.",
-        "Implemented authentication flows including login, signup, forgot password, and OTP verification.",
-        "Developed dynamic forms with client-side validation.",
-        "Optimized rendering performance using memoization and efficient state management.",
-        "Participated in bug fixing, feature enhancements and deployment support.",
-        "Currently contributing to ongoing feature development and UI improvements of live production projects.",
-      ],
-      keyProjects: [
-        {
-          name: "HR Management Portal",
-        },
-        {
-          name: "SainiCollection Website",
-          link: "https://sainicollection.com",
-        },
-      ],
+// ---------- Role-based CV Data ----------
+const cvDataByRole = {
+  frontend: {
+    personalInfo: {
+      name: "Jatin Sharma",
+      jobTitle:
+        "Frontend Developer | React.js | Next.js | JavaScript | Tailwind CSS",
+      email: "jatin200336@gmail.com",
+      address: "Gurugram, Haryana",
+      phone: "+91 8860133659",
+      linkedin: "https://www.linkedin.com/in/jatin-developer/",
+      portfolio: "https://jatin-portfolio-dev.vercel.app/",
+      profileImage: "/myImage2_compressed.jpg",
+      summary:
+        "Frontend Developer with 1.7+ years of experience building responsive, production-ready web applications using React.js, Next.js, JavaScript, Material UI, HTML5, and CSS3. Experienced in developing enterprise dashboards, reusable components, authentication flows, role-based access control, REST API integrations, and responsive user interfaces. Currently working on live commercial products and collaborating with backend developers to deliver scalable frontend solutions.",
     },
-  ],
-  projects: [
-    {
-      title: "HR Management Portal",
-      description:
-        "Developed a full-featured HR Management Portal with separate Admin and Employee dashboards, role-based access control, attendance, leave, payroll, employee management, and authentication modules. Integrated 40+ REST APIs and implemented OTP-based verification flows.",
-      technologies: [
-        "React.js",
-        "JavaScript",
-        "Material UI",
-        "REST APIs",
-        "Axios",
-        "Context API",
-        "Git",
-      ],
-      role: "Frontend Developer",
-      highlights: [
-        "Integrated 40+ REST APIs using Axios and managed application state with Context API.",
-        "Implemented authentication flows including login, signup, forgot password, and OTP verification.",
-        "Developed role-based access control (RBAC) for Admin, Employee, and Manager users.",
-        "Built responsive Admin and Employee dashboards with modules for employee management, attendance, leave, payroll, and task management.",
-      ],
-    },
-    {
-      title: "Portfolio Website",
-      link: "https://jatin-portfolio-dev.vercel.app/",
-      description:
-        "Designed and developed a responsive personal portfolio website using React.js to showcase projects and technical skills. Built reusable UI sections, responsive layouts, smooth navigation, and contact form functionality.",
-      technologies: [
-        "React.js",
-        "JavaScript",
-        "Material UI",
+    skills: {
+      frontend: [
         "HTML5",
         "CSS3",
-        "REST APIs",
-        "Axios",
-        "Git",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-      ],
-      role: "Full Stack Developer (Backend Learning Project)",
-    },
-    {
-      title: "BlinkShare - Large File Sharing Platform",
-      link: "https://blink-share-seven.vercel.app/",
-      role: "Full Stack Developer (Backend Learning Project)",
-      description:
-        "Developed a full-stack file sharing application using React.js, Tailwind CSS, Node.js, Express.js, and MongoDB. Implemented multi-file uploads, temporary file handling, QR-based sharing, download links, and automatic file expiry with Backblaze B2 cloud storage.",
-      technologies: [
+        "JavaScript (ES6+)",
         "React.js",
-        "JavaScript",
+        "Next.js",
         "Tailwind CSS",
+        "Material UI",
+        "Responsive Design",
+      ],
+      stateManagement: ["Context API", "Redux Toolkit"],
+      api: ["REST APIs", "Axios"],
+      tools: ["GitHub", "VS Code", "Figma", "Chrome DevTools"],
+      deployment: ["Vercel", "Cloudflare"],
+    },
+    experience: [
+      {
+        company: "SainiCollection",
+        companyLink: "https://sainicollection.com",
+        role: "Frontend Developer",
+        duration: "Feb 2025 - Present",
+        work: [
+          "Created and delivered production-ready React applications from Figma/UI designs while ensuring cross-browser compatibility and mobile responsiveness.",
+          "Built reusable React components using Material UI to improve code reusability and maintainability.",
+          "Integrated REST APIs with React applications using Axios.",
+          "Implemented authentication flows including login, signup, forgot password, and OTP verification.",
+          "Developed dynamic forms with client-side validation.",
+          "Optimized rendering performance using memoization and efficient state management.",
+          "Participated in bug fixing, feature enhancements and deployment support.",
+          "Currently contributing to ongoing feature development and UI improvements of live production projects.",
+        ],
+        keyProjects: [
+          { name: "HR Management Portal" },
+          {
+            name: "SainiCollection Website",
+            link: "https://sainicollection.com",
+          },
+        ],
+      },
+    ],
+    projects: [
+      {
+        title: "HR Management Portal",
+        description:
+          "Developed a full-featured HR Management Portal with separate Admin and Employee dashboards, role-based access control, attendance, leave, payroll, employee management, and authentication modules. Integrated 40+ REST APIs and implemented OTP-based verification flows.",
+        technologies: [
+          "React.js",
+          "JavaScript",
+          "Material UI",
+          "Tailwind CSS",
+          "REST APIs",
+          "Axios",
+          "Context API",
+          "Git",
+        ],
+        role: "Frontend Developer",
+        highlights: [
+          "Integrated 40+ REST APIs using Axios and managed application state with Context API.",
+          "Implemented authentication flows including login, signup, forgot password, and OTP verification.",
+          "Developed role-based access control (RBAC) for Admin, Employee, and Manager users.",
+          "Built responsive Admin and Employee dashboards with modules for employee management, attendance, leave, payroll, and task management.",
+        ],
+      },
+      {
+        title: "BlinkShare - Full Stack Edition(Backend learning project)",
+        link: "https://blink-share-seven.vercel.app/",
+        role: "Full Stack Developer",
+        description:
+          "Built the file-sharing platform end-to-end using React.js + Tailwind CSS on the frontend and Node.js + Express.js + MongoDB on the backend. Designed the UI, wired up REST APIs, handled file uploads with Multer, integrated Backblaze B2 cloud storage, and implemented QR-based sharing with automatic file expiry.",
+        technologies: [
+          "React.js",
+          "JavaScript",
+          "Tailwind CSS",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Mongoose",
+          "Multer",
+          "Backblaze B2",
+          "Nodemailer",
+          "UUID",
+          "QR Code",
+        ],
+        highlights: [],
+      },
+    ],
+    education: [
+      {
+        degree: "MBA in IT",
+        institution: "Subharti University Merrut Utter Pradesh",
+        duration: "2025 - Present",
+      },
+    ],
+    certifications: [
+      {
+        name: "Responsive Web Design",
+        issuer: "Free Code Camp",
+        year: "2025",
+        link: "https://www.freecodecamp.org/certification/fcc-d65d8880-3e86-46d8-9aff-cba3843de38e/responsive-web-design",
+      },
+    ],
+  },
+
+  backend: {
+    personalInfo: {
+      name: "Jatin Sharma",
+      jobTitle:
+        "Backend Developer | Node.js | Express.js | MongoDB | REST APIs",
+      email: "jatin200336@gmail.com",
+      address: "Gurugram, Haryana",
+      phone: "+91 8860133659",
+      linkedin: "https://www.linkedin.com/in/jatin-developer/",
+      portfolio: "https://jatin-portfolio-dev.vercel.app/",
+      profileImage: "/myImage2_compressed.jpg",
+      summary:
+        "Backend Developer (Fresher) with hands-on experience building REST APIs and file-handling systems using Node.js, Express.js, MongoDB, Mongoose, and Nodemailer. Familiar with cloud storage integration (Backblaze B2). Strong understanding of API design, middleware, and scalable backend architecture, with a frontend background that helps in building end-to-end features.",
+    },
+    skills: {
+      backend: [
         "Node.js",
         "Express.js",
         "MongoDB",
         "Mongoose",
+        "REST APIs",
+        "Nodemailer",
         "Multer",
-        "Backblaze B2",
-        "UUID",
-        "QR Code",
       ],
-      highlights: [
-        "Implemented multi-file uploads supporting up to 6 files with a combined 150 MB upload limit.",
-        "Implemented file upload handling using Multer with temporary disk storage and configured upload limits.",
-        "Integrated Backblaze B2 cloud storage for uploading, storing, and deleting shared files.",
-        "Generated QR codes and unique file identifiers using QR Code and UUID for file sharing and download management.",
+      cloudStorage: ["Backblaze B2"],
+      cms: ["Strapi"],
+      tools: ["GitHub", "VS Code", "Postman", "Chrome DevTools"],
+      deployment: ["Vercel", "Render"],
+    },
+    // Fresher — no experience
+    experience: [],
+    projects: [
+      {
+        title: "BlinkShare - Large File Sharing Platform",
+        link: "https://blink-share-seven.vercel.app/",
+        role: "Backend Developer",
+        description:
+          "Developed a full-stack file sharing application using React.js, Tailwind CSS, Node.js, Express.js, and MongoDB. Implemented multi-file uploads, temporary file handling, QR-based sharing, download links, and automatic file expiry with Backblaze B2 cloud storage.",
+        technologies: [
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Mongoose",
+          "Multer",
+          "Backblaze B2",
+          "Nodemailer",
+          "UUID",
+          "QR Code",
+        ],
+        highlights: [
+          "Implemented multi-file uploads supporting up to 6 files with a combined 150 MB upload limit.",
+          "Implemented file upload handling using Multer with temporary disk storage and configured upload limits.",
+          "Integrated Backblaze B2 cloud storage for uploading, storing, and deleting shared files.",
+          "Generated QR codes and unique file identifiers using QR Code and UUID for file sharing and download management.",
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: "MBA in IT",
+        institution: "Subharti University Merrut Utter Pradesh",
+        duration: "2025 - Present",
+      },
+    ],
+    certifications: [],
+  },
+
+  fullstack: {
+    personalInfo: {
+      name: "Jatin Sharma",
+      jobTitle:
+        "Full Stack Developer | React.js | Node.js | Express.js | MongoDB",
+      email: "jatin200336@gmail.com",
+      address: "Gurugram, Haryana",
+      phone: "+91 8860133659",
+      linkedin: "https://www.linkedin.com/in/jatin-developer/",
+      portfolio: "https://jatin-portfolio-dev.vercel.app/",
+      profileImage: "/myImage2_compressed.jpg",
+      summary:
+        "Full Stack Developer with 1.7+ years of experience building production-ready web applications using React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, and Mongoose. Skilled in developing responsive frontends, designing REST APIs, integrating authentication and role-based access control, handling file uploads with Multer, and integrating cloud storage (Backblaze B2). Comfortable working across the stack to deliver scalable, end-to-end features for enterprise and commercial products.",
+    },
+    skills: {
+      frontend: [
+        "HTML5",
+        "CSS3",
+        "JavaScript (ES6+)",
+        "React.js",
+        "Next.js",
+        "Tailwind CSS",
+        "Material UI",
+        "Responsive Design",
       ],
+      backend: [
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Mongoose",
+        "REST APIs",
+        "JWT Authentication",
+        "Nodemailer",
+        "Multer",
+      ],
+      cloudStorage: ["Backblaze B2"],
+      cms: ["Strapi", "WordPress"],
+      stateManagement: ["Context API", "Redux Toolkit"],
+      api: ["REST APIs", "Axios"],
+      tools: ["GitHub", "VS Code", "Postman", "Figma", "Chrome DevTools"],
+      deployment: ["Vercel", "Render"],
     },
-  ],
-  achievements: [
-    "Built 40+ reusable React components for scalable frontend applications.",
-    "Integrated 40+ REST APIs in an enterprise HR Management Portal.",
-  ],
-  education: [
-    {
-      degree: "B.A Pass",
-      institution: "Maharaja Agrasen Himalayan Garhwal University",
-      duration: "2021 - 2024",
-    },
-    {
-      degree: "MBA in IT",
-      institution: "Subharti University Merrut Utter Pradesh",
-      duration: "2025 - Present",
-    },
-  ],
-  certifications: [
-    {
-      name: "Responsive Web Design",
-      issuer: "Free Code Camp",
-      year: "2025",
-      link: "https://www.freecodecamp.org/certification/fcc-d65d8880-3e86-46d8-9aff-cba3843de38e/responsive-web-design",
-    },
-  ],
-  // ADDED: interests array
-  interests: [
-    "Web Development",
-    "Learning New Technologies",
-    "gym & Fitness",
-    "yoga & meditation",
-  ],
+    experience: [
+      {
+        company: "SainiCollection",
+        companyLink: "https://sainicollection.com",
+        role: "Frontend Developer",
+        duration: "Feb 2025 - Present",
+        work: [
+          "Developed responsive HR Management Portal interfaces using React.js, JavaScript, HTML, CSS, and Material UI Tailwind CSS.",
+          "Implemented authentication flows including login, signup, forgot password, and OTP verification.",
+          "Developed role-based access control (RBAC) for Admin, Manager, and Employee dashboards.",
+          "Built responsive UI modules for employee management, attendance, leave management, payroll, and task management.",
+          "Implemented form validation, conditional rendering, and unauthorized access screens based on user roles and permissions.",
+          "Managed shared application state using React Context API and optimized rendering performance using memoization.",
+          "Converted Figma designs into responsive React interfaces and contributed to bug fixes, feature enhancements, and UI improvements.",
+        ],
+        keyProjects: [
+          { name: "HR Management Portal" },
+          {
+            name: "SainiCollection Website",
+            link: "https://sainicollection.com",
+          },
+        ],
+      },
+    ],
+    projects: [
+      {
+        title: "HR Management Portal",
+        description:
+          "Developed a full-featured HR Management Portal with Admin and Employee dashboards, RBAC, attendance, leave, payroll, employee management, and authentication modules. Integrated 40+ REST APIs and implemented OTP-based verification flows.",
+        technologies: [
+          "React.js",
+          "JavaScript",
+          "Material UI",
+          "Tailwind CSS",
+          "REST APIs",
+          "Axios",
+          "Context API",
+          "Git",
+        ],
+        role: "Frontend Developer",
+        highlights: [
+          "Integrated 40+ REST APIs using Axios and managed application state with Context API.",
+          "Implemented authentication flows including login, signup, forgot password, and OTP verification.",
+          "Developed role-based access control (RBAC) for Admin, Employee, and Manager users.",
+          "Built responsive Admin and Employee dashboards with modules for employee management, attendance, leave, payroll, and task management.",
+        ],
+      },
+      {
+        title: "BlinkShare - Large File Sharing Platform",
+        link: "https://blink-share-seven.vercel.app/",
+        role: "Full Stack Developer (Backend learning project)",
+        description:
+          "Developed a full-stack file sharing application using React.js, Tailwind CSS, Node.js, Express.js, and MongoDB. Implemented multi-file uploads, temporary file handling, QR-based sharing, download links, and automatic file expiry with Backblaze B2 cloud storage.",
+        technologies: [
+          "React.js",
+          "JavaScript",
+          "Tailwind CSS",
+          "Node.js",
+          "Express.js",
+          "MongoDB",
+          "Mongoose",
+          "Multer",
+          "Backblaze B2",
+          "Nodemailer",
+          "UUID",
+          "QR Code",
+        ],
+        highlights: [
+          "Implemented multi-file uploads supporting up to 6 files with a combined 150 MB upload limit.",
+          "Implemented file upload handling using Multer with temporary disk storage and configured upload limits.",
+          "Integrated Backblaze B2 cloud storage for uploading, storing, and deleting shared files.",
+          "Generated QR codes and unique file identifiers using QR Code and UUID for file sharing and download management.",
+        ],
+      },
+    ],
+    education: [
+      {
+        degree: "MBA in IT",
+        institution: "Subharti University Merrut Utter Pradesh",
+        duration: "2025 - Present",
+      },
+    ],
+    certifications: [
+      {
+        name: "Responsive Web Design",
+        issuer: "Free Code Camp",
+        year: "2025",
+        link: "https://www.freecodecamp.org/certification/fcc-d65d8880-3e86-46d8-9aff-cba3843de38e/responsive-web-design",
+      },
+    ],
+  },
 };
 
-// PDF Styles
+// ---------- PDF Styles ----------
 const pdfStyles = StyleSheet.create({
   page: {
     flexDirection: "column",
@@ -183,11 +345,7 @@ const pdfStyles = StyleSheet.create({
     fontFamily: "Helvetica",
     fontSize: 11,
   },
-  header: {
-    flexDirection: "row",
-    marginBottom: 20,
-    alignItems: "center",
-  },
+  header: { flexDirection: "row", marginBottom: 20, alignItems: "center" },
   avatar: {
     width: 60,
     height: 60,
@@ -195,9 +353,7 @@ const pdfStyles = StyleSheet.create({
     marginRight: 12,
     border: "2px solid #2563eb",
   },
-  headerText: {
-    flex: 1,
-  },
+  headerText: { flex: 1 },
   name: {
     fontSize: 18,
     fontWeight: "bold",
@@ -225,9 +381,7 @@ const pdfStyles = StyleSheet.create({
     marginBottom: 4,
     letterSpacing: 1,
   },
-  section: {
-    marginBottom: 12,
-  },
+  section: { marginBottom: 12 },
   sectionTitle: {
     letterSpacing: 1,
     fontSize: 12,
@@ -237,10 +391,7 @@ const pdfStyles = StyleSheet.create({
     borderBottom: "1px solid #2563eb",
     paddingBottom: 2,
   },
-  educationItem: {
-    letterSpacing: 1,
-    marginBottom: 12,
-  },
+  educationItem: { letterSpacing: 1, marginBottom: 12 },
   degree: {
     letterSpacing: 1,
     fontSize: 12,
@@ -253,42 +404,15 @@ const pdfStyles = StyleSheet.create({
     lineHeight: 1.2,
     marginBottom: 5,
   },
-  duration: {
-    letterSpacing: 1,
-    fontSize: 10,
-    color: "#374151",
-  },
-  certificationItem: {
-    letterSpacing: 1,
-    marginBottom: 12,
-  },
+  duration: { letterSpacing: 1, fontSize: 10, color: "#374151" },
+  certificationItem: { letterSpacing: 1, marginBottom: 12 },
   certificationName: {
     letterSpacing: 1,
     fontSize: 12,
     fontWeight: "bold",
     marginBottom: 4,
   },
-  certificationIssuer: {
-    letterSpacing: 1,
-    fontSize: 12,
-    marginBottom: 4,
-  },
-  languageItem: {
-    letterSpacing: 1,
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 4,
-  },
-  language: {
-    letterSpacing: 2,
-    fontSize: 9,
-    fontWeight: "bold",
-  },
-  proficiency: {
-    letterSpacing: 2,
-    fontSize: 8,
-    color: "#374151",
-  },
+  certificationIssuer: { letterSpacing: 1, fontSize: 12, marginBottom: 4 },
   summary: {
     fontSize: 12,
     letterSpacing: 1,
@@ -296,10 +420,7 @@ const pdfStyles = StyleSheet.create({
     textAlign: "justify",
     marginBottom: 8,
   },
-  experienceItem: {
-    letterSpacing: 1,
-    marginBottom: 12,
-  },
+  experienceItem: { letterSpacing: 1, marginBottom: 12 },
   companyRow: {
     letterSpacing: 1,
     flexDirection: "row",
@@ -307,22 +428,9 @@ const pdfStyles = StyleSheet.create({
     marginBottom: 4,
     alignItems: "center",
   },
-  company: {
-    fontSize: 12,
-    fontWeight: "bold",
-    letterSpacing: 1,
-  },
-  durationText: {
-    fontSize: 8,
-    color: "#374151",
-    letterSpacing: 1,
-  },
-  role: {
-    fontSize: 12,
-    color: "#2563eb",
-    marginBottom: 3,
-    letterSpacing: 1,
-  },
+  company: { fontSize: 12, fontWeight: "bold", letterSpacing: 1 },
+  durationText: { fontSize: 8, color: "#374151", letterSpacing: 1 },
+  role: { fontSize: 12, color: "#2563eb", marginBottom: 3, letterSpacing: 1 },
   workBullet: {
     fontSize: 12,
     lineHeight: 1.2,
@@ -352,19 +460,6 @@ const pdfStyles = StyleSheet.create({
     borderRadius: 2,
     letterSpacing: 1,
   },
-  interestsContainer: {
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: 4,
-  },
-  interestChip: {
-    fontSize: 9,
-    fontWeight: "bold",
-    padding: "2 4",
-    border: "1px solid #ccc",
-    borderRadius: 2,
-    letterSpacing: 1,
-  },
   link: {
     color: "#2563eb",
     textDecoration: "none",
@@ -372,9 +467,7 @@ const pdfStyles = StyleSheet.create({
     marginTop: 1,
     letterSpacing: 1,
   },
-  projectItem: {
-    marginBottom: 8,
-  },
+  projectItem: { marginBottom: 8 },
   projectTitle: {
     letterSpacing: 1,
     fontSize: 12,
@@ -418,13 +511,6 @@ const pdfStyles = StyleSheet.create({
     marginBottom: 6,
     paddingLeft: 6,
   },
-  achievementItem: {
-    letterSpacing: 1,
-    fontSize: 12,
-    lineHeight: 1.2,
-    marginBottom: 6,
-    paddingLeft: 6,
-  },
   skillCategory: {
     letterSpacing: 1,
     fontSize: 10,
@@ -434,7 +520,7 @@ const pdfStyles = StyleSheet.create({
   },
 });
 
-// Function to convert image to base64
+// ---------- Image to base64 ----------
 const toDataURL = (url) =>
   fetch(url)
     .then((response) => response.blob())
@@ -449,11 +535,11 @@ const toDataURL = (url) =>
     )
     .catch(() => null);
 
-// PDF Document Component
-const CVPDFDocument = ({ imageData }) => (
+// ---------- PDF Document ----------
+const CVPDFDocument = ({ imageData, cvData }) => (
   <Document>
     <Page size="A4" style={pdfStyles.page}>
-      {/* Header Section */}
+      {/* Header */}
       <View style={pdfStyles.header}>
         {imageData && <Image style={pdfStyles.avatar} src={imageData} />}
         <View style={pdfStyles.headerText}>
@@ -467,55 +553,68 @@ const CVPDFDocument = ({ imageData }) => (
             <PDFLink src={cvData.personalInfo.linkedin} style={pdfStyles.link}>
               {cvData.personalInfo.linkedin}
             </PDFLink>
+            <Text>•</Text>
+            <PDFLink src={cvData.personalInfo.portfolio} style={pdfStyles.link}>
+              {cvData.personalInfo.portfolio}
+            </PDFLink>
           </View>
           <Text style={pdfStyles.address}>{cvData.personalInfo.address}</Text>
         </View>
       </View>
 
-      {/* Professional Summary */}
+      {/* Summary */}
       <View style={pdfStyles.section}>
-        <Text style={pdfStyles.sectionTitle}>Professional Summary</Text>
+        <Text style={pdfStyles.sectionTitle}>Summary</Text>
         <Text style={pdfStyles.summary}>{cvData.personalInfo.summary}</Text>
       </View>
 
-      {/* Professional Experience */}
-      <View style={pdfStyles.section}>
-        <Text style={pdfStyles.sectionTitle}>Professional Experience</Text>
-        {cvData.experience.map((exp, index) => (
-          <View key={index} style={pdfStyles.experienceItem}>
-            <View style={pdfStyles.companyRow}>
-              <Text style={pdfStyles.company}>{exp.company}</Text>
-              <Text style={pdfStyles.durationText}>{exp.duration}</Text>
-            </View>
-            <Text style={pdfStyles.role}>{exp.role}</Text>
-            {exp.work.map((item, idx) => (
-              <Text key={idx} style={pdfStyles.workBullet}>
-                • {item}
-              </Text>
-            ))}
-            <Text style={pdfStyles.keyProjectsTitle}>Key Projects:</Text>
-            {exp.keyProjects.map((project, idx) => (
-              <View key={idx}>
-                {project.link ? (
-                  <View style={{ flexDirection: "row", alignItems: "center" }}>
+      {/* Experience (hide if empty) */}
+      {cvData.experience.length > 0 && (
+        <View style={pdfStyles.section}>
+          <Text style={pdfStyles.sectionTitle}>Experience</Text>
+          {cvData.experience.map((exp, index) => (
+            <View key={index} style={pdfStyles.experienceItem}>
+              <View style={pdfStyles.companyRow}>
+                <Text style={pdfStyles.company}>{exp.company}</Text>
+                <Text style={pdfStyles.durationText}>{exp.duration}</Text>
+              </View>
+              <Text style={pdfStyles.role}>{exp.role}</Text>
+              {exp.work.map((item, idx) => (
+                <Text key={idx} style={pdfStyles.workBullet}>
+                  • {item}
+                </Text>
+              ))}
+              {exp.keyProjects?.length > 0 && (
+                <Text style={pdfStyles.keyProjectsTitle}>Key Projects:</Text>
+              )}
+              {exp.keyProjects?.map((project, idx) => (
+                <View key={idx}>
+                  {project.link ? (
+                    <View
+                      style={{ flexDirection: "row", alignItems: "center" }}
+                    >
+                      <Text style={pdfStyles.keyProjectItem}>
+                        • {project.name}
+                      </Text>
+                      <PDFLink src={project.link} style={pdfStyles.link}>
+                        ({project.link})
+                      </PDFLink>
+                    </View>
+                  ) : (
                     <Text style={pdfStyles.keyProjectItem}>
                       • {project.name}
                     </Text>
-                    <PDFLink src={project.link} style={pdfStyles.link}>
-                      ({project.link})
-                    </PDFLink>
-                  </View>
-                ) : (
-                  <Text style={pdfStyles.keyProjectItem}>• {project.name}</Text>
-                )}
-              </View>
-            ))}
-          </View>
-        ))}
-      </View>
-      {/* Technical Skills */}
+                  )}
+                </View>
+              ))}
+            </View>
+          ))}
+        </View>
+      )}
+
+      {/* Skills */}
       <View style={pdfStyles.section}>
-        <Text style={pdfStyles.sectionTitle}>Technical Skills</Text>
+        <Text style={pdfStyles.sectionTitle}>Skills</Text>
         {Object.entries(cvData.skills).map(([category, skills]) => (
           <View key={category}>
             <Text style={pdfStyles.skillCategory}>
@@ -537,17 +636,20 @@ const CVPDFDocument = ({ imageData }) => (
           </View>
         ))}
       </View>
-      {/* Education */}
-      <View style={pdfStyles.section}>
-        <Text style={pdfStyles.sectionTitle}>Education</Text>
-        {cvData.education.map((edu, index) => (
-          <View key={index} style={pdfStyles.educationItem}>
-            <Text style={pdfStyles.degree}>{edu.degree}</Text>
-            <Text style={pdfStyles.institution}>{edu.institution}</Text>
-            <Text style={pdfStyles.duration}>{edu.duration}</Text>
-          </View>
-        ))}
-      </View>
+
+      {/* Education (hide if empty) */}
+      {cvData.education.length > 0 && (
+        <View style={pdfStyles.section}>
+          <Text style={pdfStyles.sectionTitle}>Education</Text>
+          {cvData.education.map((edu, index) => (
+            <View key={index} style={pdfStyles.educationItem}>
+              <Text style={pdfStyles.degree}>{edu.degree}</Text>
+              <Text style={pdfStyles.institution}>{edu.institution}</Text>
+              <Text style={pdfStyles.duration}>{edu.duration}</Text>
+            </View>
+          ))}
+        </View>
+      )}
 
       {/* Projects */}
       <View style={pdfStyles.section}>
@@ -582,17 +684,7 @@ const CVPDFDocument = ({ imageData }) => (
         ))}
       </View>
 
-      {/* Achievements */}
-      <View style={pdfStyles.section}>
-        <Text style={pdfStyles.sectionTitle}>Achievements</Text>
-        {cvData.achievements.map((achievement, idx) => (
-          <Text key={idx} style={pdfStyles.achievementItem}>
-            • {achievement}
-          </Text>
-        ))}
-      </View>
-
-      {/* Certifications */}
+      {/* Certifications (hide if empty) */}
       {cvData.certifications.length > 0 && (
         <View style={pdfStyles.section}>
           <Text style={pdfStyles.sectionTitle}>Certifications</Text>
@@ -611,23 +703,11 @@ const CVPDFDocument = ({ imageData }) => (
           ))}
         </View>
       )}
-
-      {/* Interests */}
-      <View style={pdfStyles.section}>
-        <Text style={pdfStyles.sectionTitle}>Interests</Text>
-        <View style={pdfStyles.interestsContainer}>
-          {cvData.interests.map((interest, index) => (
-            <Text key={index} style={pdfStyles.interestChip}>
-              {interest}
-            </Text>
-          ))}
-        </View>
-      </View>
     </Page>
   </Document>
 );
 
-// Browser View Styles
+// ---------- Browser Styles ----------
 const browserStyles = {
   page: {
     backgroundColor: "#ffffff",
@@ -788,12 +868,6 @@ const browserStyles = {
     marginBottom: "6px",
     paddingLeft: "6px",
   },
-  achievementItem: {
-    fontSize: "12px",
-    lineHeight: "1.2",
-    marginBottom: "6px",
-    paddingLeft: "6px",
-  },
   educationItem: { marginBottom: "12px" },
   degree: { fontSize: "12px", fontWeight: "bold", marginBottom: "5px" },
   institution: { fontSize: "12px", lineHeight: "1.2", marginBottom: "5px" },
@@ -805,28 +879,6 @@ const browserStyles = {
     marginBottom: "4px",
   },
   certificationIssuer: { fontSize: "12px", marginBottom: "4px" },
-  languageItem: {
-    display: "flex",
-    flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: "4px",
-  },
-  language: { letterSpacing: "2px", fontSize: "9px", fontWeight: "bold" },
-  proficiency: { letterSpacing: "2px", fontSize: "8px", color: "#374151" },
-  interestsContainer: {
-    display: "flex",
-    flexDirection: "row",
-    flexWrap: "wrap",
-    gap: "4px",
-  },
-  interestChip: {
-    fontSize: "9px",
-    fontWeight: "bold",
-    padding: "2px 4px",
-    border: "1px solid #ccc",
-    borderRadius: "2px",
-    letterSpacing: "1px",
-  },
   link: {
     color: "#2563eb",
     textDecoration: "none",
@@ -836,28 +888,31 @@ const browserStyles = {
   },
 };
 
+// ---------- Main Component ----------
 const Resume = () => {
+  const [selectedRole, setSelectedRole] = useState("frontend");
+  const cvData = cvDataByRole[selectedRole];
   const navigate = useNavigate();
 
   const handleDownloadPDF = async () => {
     try {
       const dataUrl = await toDataURL(cvData.personalInfo.profileImage);
-      const blob = await pdf(<CVPDFDocument imageData={dataUrl} />).toBlob();
+      const blob = await pdf(
+        <CVPDFDocument imageData={dataUrl} cvData={cvData} />,
+      ).toBlob();
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      // link.download = `${cvData.personalInfo.name.replace(/\s+/g, "_")}_CV.pdf`;
-      link.download = "Jatin-Sharma-Frontend-Developer-CV.pdf";
+      link.download = `Jatin-Sharma-${selectedRole}-CV.pdf`;
       link.click();
       URL.revokeObjectURL(url);
     } catch (error) {
       console.error("Error generating PDF:", error);
-      const blob = await pdf(<CVPDFDocument />).toBlob();
+      const blob = await pdf(<CVPDFDocument cvData={cvData} />).toBlob();
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
-      // link.download = `${cvData.personalInfo.name.replace(/\s+/g, "_")}_CV.pdf`;
-      link.download = "Jatin-Sharma-Frontend-Developer-CV.pdf";
+      link.download = `Jatin-Sharma-${selectedRole}-CV.pdf`;
       link.click();
       URL.revokeObjectURL(url);
     }
@@ -873,8 +928,21 @@ const Resume = () => {
           zIndex: 1000,
           display: "flex",
           gap: 1,
+          alignItems: "center",
         }}
       >
+        <ToggleButtonGroup
+          value={selectedRole}
+          exclusive
+          onChange={(e, newRole) => newRole && setSelectedRole(newRole)}
+          size="small"
+          sx={{ backgroundColor: "#fff" }}
+        >
+          <ToggleButton value="frontend">Frontend</ToggleButton>
+          <ToggleButton value="backend">Backend</ToggleButton>
+          <ToggleButton value="fullstack">Full Stack</ToggleButton>
+        </ToggleButtonGroup>
+
         <Button
           startIcon={<ArrowBack />}
           onClick={() => navigate("/")}
@@ -904,7 +972,7 @@ const Resume = () => {
       </Box>
 
       <Box style={browserStyles.page}>
-        {/* Header Section */}
+        {/* Header */}
         <Box style={browserStyles.header}>
           <img
             src={cvData.personalInfo.profileImage}
@@ -929,6 +997,15 @@ const Resume = () => {
               >
                 {cvData.personalInfo.linkedin}
               </a>
+              <span>•</span>
+              <a
+                href={cvData.personalInfo.portfolio}
+                style={browserStyles.link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {cvData.personalInfo.portfolio}
+              </a>
             </Box>
             <div style={browserStyles.address}>
               {cvData.personalInfo.address}
@@ -936,58 +1013,64 @@ const Resume = () => {
           </Box>
         </Box>
 
-        {/* Professional Summary */}
+        {/* Summary */}
         <Box style={browserStyles.section}>
-          <div style={browserStyles.sectionTitle}>Professional Summary</div>
+          <div style={browserStyles.sectionTitle}>Summary</div>
           <div style={browserStyles.summary}>{cvData.personalInfo.summary}</div>
         </Box>
 
-        {/* Professional Experience */}
-        <Box style={browserStyles.section}>
-          <div style={browserStyles.sectionTitle}>Professional Experience</div>
-          {cvData.experience.map((exp, index) => (
-            <Box key={index} style={browserStyles.experienceItem}>
-              <Box style={browserStyles.companyRow}>
-                <div style={browserStyles.company}>{exp.company}</div>
-                <div style={browserStyles.durationText}>{exp.duration}</div>
-              </Box>
-              <div style={browserStyles.role}>{exp.role}</div>
-              {exp.work.map((item, idx) => (
-                <div key={idx} style={browserStyles.workBullet}>
-                  • {item}
-                </div>
-              ))}
-              <div style={browserStyles.keyProjectsTitle}>Key Projects:</div>
-              {exp.keyProjects.map((project, idx) => (
-                <div key={idx}>
-                  {project.link ? (
-                    <div style={{ display: "flex", alignItems: "center" }}>
-                      <span style={browserStyles.keyProjectItem}>
+        {/* Experience (hide if empty) */}
+        {cvData.experience.length > 0 && (
+          <Box style={browserStyles.section}>
+            <div style={browserStyles.sectionTitle}>Experience</div>
+            {cvData.experience.map((exp, index) => (
+              <Box key={index} style={browserStyles.experienceItem}>
+                <Box style={browserStyles.companyRow}>
+                  <div style={browserStyles.company}>{exp.company}</div>
+                  <div style={browserStyles.durationText}>{exp.duration}</div>
+                </Box>
+                <div style={browserStyles.role}>{exp.role}</div>
+                {exp.work.map((item, idx) => (
+                  <div key={idx} style={browserStyles.workBullet}>
+                    • {item}
+                  </div>
+                ))}
+                {exp.keyProjects?.length > 0 && (
+                  <div style={browserStyles.keyProjectsTitle}>
+                    Key Projects:
+                  </div>
+                )}
+                {exp.keyProjects?.map((project, idx) => (
+                  <div key={idx}>
+                    {project.link ? (
+                      <div style={{ display: "flex", alignItems: "center" }}>
+                        <span style={browserStyles.keyProjectItem}>
+                          • {project.name}
+                        </span>
+                        <a
+                          href={project.link}
+                          style={browserStyles.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          ({project.link})
+                        </a>
+                      </div>
+                    ) : (
+                      <div style={browserStyles.keyProjectItem}>
                         • {project.name}
-                      </span>
-                      <a
-                        href={project.link}
-                        style={browserStyles.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        ({project.link})
-                      </a>
-                    </div>
-                  ) : (
-                    <div style={browserStyles.keyProjectItem}>
-                      • {project.name}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </Box>
-          ))}
-        </Box>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </Box>
+            ))}
+          </Box>
+        )}
 
-        {/* Technical Skills */}
+        {/* Skills */}
         <Box style={browserStyles.section}>
-          <div style={browserStyles.sectionTitle}>Technical Skills</div>
+          <div style={browserStyles.sectionTitle}>Skills</div>
           {Object.entries(cvData.skills).map(([category, skills]) => (
             <Box key={category}>
               <div style={browserStyles.skillCategory}>
@@ -1048,29 +1131,21 @@ const Resume = () => {
           ))}
         </Box>
 
-        {/* Education */}
-        <Box style={browserStyles.section}>
-          <div style={browserStyles.sectionTitle}>Education</div>
-          {cvData.education.map((edu, index) => (
-            <Box key={index} style={browserStyles.educationItem}>
-              <div style={browserStyles.degree}>{edu.degree}</div>
-              <div style={browserStyles.institution}>{edu.institution}</div>
-              <div style={browserStyles.duration}>{edu.duration}</div>
-            </Box>
-          ))}
-        </Box>
+        {/* Education (hide if empty) */}
+        {cvData.education.length > 0 && (
+          <Box style={browserStyles.section}>
+            <div style={browserStyles.sectionTitle}>Education</div>
+            {cvData.education.map((edu, index) => (
+              <Box key={index} style={browserStyles.educationItem}>
+                <div style={browserStyles.degree}>{edu.degree}</div>
+                <div style={browserStyles.institution}>{edu.institution}</div>
+                <div style={browserStyles.duration}>{edu.duration}</div>
+              </Box>
+            ))}
+          </Box>
+        )}
 
-        {/* Achievements */}
-        <Box style={browserStyles.section}>
-          <div style={browserStyles.sectionTitle}>Achievements</div>
-          {cvData.achievements.map((achievement, idx) => (
-            <div key={idx} style={browserStyles.achievementItem}>
-              • {achievement}
-            </div>
-          ))}
-        </Box>
-
-        {/* Certifications */}
+        {/* Certifications (hide if empty) */}
         {cvData.certifications.length > 0 && (
           <Box style={browserStyles.section}>
             <div style={browserStyles.sectionTitle}>Certifications</div>
@@ -1094,17 +1169,6 @@ const Resume = () => {
             ))}
           </Box>
         )}
-        {/* Interests */}
-        <Box style={browserStyles.section}>
-          <div style={browserStyles.sectionTitle}>Interests</div>
-          <Box style={browserStyles.interestsContainer}>
-            {cvData.interests.map((interest, index) => (
-              <span key={index} style={browserStyles.interestChip}>
-                {interest}
-              </span>
-            ))}
-          </Box>
-        </Box>
       </Box>
     </Box>
   );
