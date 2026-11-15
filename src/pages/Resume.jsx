@@ -212,7 +212,7 @@ const cvDataByRole = {
       portfolio: "https://jatin-portfolio-dev.vercel.app/",
       profileImage: "/myImage2_compressed.jpg",
       summary:
-        "Full Stack Developer with 1.7+ years of experience building production-ready web applications using React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, and Mongoose. Skilled in developing responsive frontends, designing REST APIs, integrating authentication and role-based access control, handling file uploads with Multer, and integrating cloud storage (Backblaze B2). Comfortable working across the stack to deliver scalable, end-to-end features for enterprise and commercial products.",
+        "Full Stack Developer with 1.7+ years of experience building production-ready web applications using React.js, Next.js, JavaScript, Node.js, Express.js, MongoDB, and Mongoose. Skilled in developing responsive frontends, designing REST APIs, integrating authentication and role-based access control,  and integrating cloud storage (Backblaze B2). Comfortable working across the stack to deliver scalable, end-to-end features for enterprise and commercial products.",
     },
     skills: {
       frontend: [
@@ -225,22 +225,11 @@ const cvDataByRole = {
         "Material UI",
         "Responsive Design",
       ],
-      backend: [
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "Mongoose",
-        "REST APIs",
-        "JWT Authentication",
-        "Nodemailer",
-        "Multer",
-      ],
-      cloudStorage: ["Backblaze B2"],
+      backend: ["Node.js", "Express.js", "MongoDB", "Mongoose", "REST APIs"],
       cms: ["Strapi", "WordPress"],
       stateManagement: ["Context API", "Redux Toolkit"],
       api: ["REST APIs", "Axios"],
       tools: ["GitHub", "VS Code", "Postman", "Figma", "Chrome DevTools"],
-      deployment: ["Vercel", "Render"],
     },
     experience: [
       {
@@ -254,7 +243,6 @@ const cvDataByRole = {
           "Developed role-based access control (RBAC) for Admin, Manager, and Employee dashboards.",
           "Built responsive UI modules for employee management, attendance, leave management, payroll, and task management.",
           "Implemented form validation, conditional rendering, and unauthorized access screens based on user roles and permissions.",
-          "Managed shared application state using React Context API and optimized rendering performance using memoization.",
           "Converted Figma designs into responsive React interfaces and contributed to bug fixes, feature enhancements, and UI improvements.",
         ],
         keyProjects: [
@@ -309,12 +297,7 @@ const cvDataByRole = {
           "UUID",
           "QR Code",
         ],
-        highlights: [
-          "Implemented multi-file uploads supporting up to 6 files with a combined 150 MB upload limit.",
-          "Implemented file upload handling using Multer with temporary disk storage and configured upload limits.",
-          "Integrated Backblaze B2 cloud storage for uploading, storing, and deleting shared files.",
-          "Generated QR codes and unique file identifiers using QR Code and UUID for file sharing and download management.",
-        ],
+        highlights: [],
       },
     ],
     education: [
